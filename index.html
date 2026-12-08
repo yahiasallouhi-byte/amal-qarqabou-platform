@@ -1,2091 +1,1279 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جمعية الأمل الثقافية قرقابو تيطاوين لخراص</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Arabic Google Font: Cairo -->
+  <title data-i18n="siteTitle">جمعية الأمل الثقافية قرقابو تيطاوين لخراص</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- QRCode Generator Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <!-- html2canvas for PNG Digital Card Export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#fef2f2',
-              100: '#fee2e2',
-              200: '#fecaca',
-              400: '#f87171',
-              500: '#dc2626',
-              600: '#b91c1c',
-              700: '#991b1b',
-              800: '#7f1d1d',
-              900: '#651313',
-              950: '#450a0a',
-            },
-            heritage: {
-              gold: '#d97706',
-              goldLight: '#fef3c7',
-              green: '#15803d',
-              greenDark: '#14532d',
-            }
-          }
-        }
-      }
-    };
+    const SUPABASE_URL = "https://gcssixeupozwylqqohek.supabase.co";
+    const SUPABASE_ANON_KEY = "Sb_publishable_6Uav46vJ8d1unfaNdcW6AQ_wEVomkPT";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   </script>
-
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #faf9f6;
-      color: #1c1917;
-      overflow-x: hidden;
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-2: #f1ede6;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e2d8;
+      --primary: #9a3412;
+      --primary-hover: #7c2d12;
+      --primary-soft: rgba(154, 52, 18, 0.1);
+      --accent: #b45309;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+      --radius: 16px;
     }
 
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-card-area, #printable-card-area * {
-        visibility: visible;
-      }
-      #printable-card-area {
-        position: fixed;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 100%;
-        max-width: 560px;
-        box-shadow: none !important;
+    [data-theme="dark"] {
+      --bg: #0f0e0d;
+      --surface: #191715;
+      --surface-2: #24211e;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #2e2a26;
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --primary-soft: rgba(234, 88, 12, 0.16);
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--danger); }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-whatsapp:hover { background: #15803d; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section.page-section {
+      padding: 24px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .post-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .post-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .post-body {
+      color: var(--muted);
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .post-date {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.92rem;
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Digital ID Card */
+    .id-card {
+      background: linear-gradient(135deg, #7c2d12, #9a3412 55%, #b45309);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .id-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .id-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    /* Admin Panel (Hidden until login) */
+    #adminPanel {
+      display: none;
+      margin-top: 24px;
+      border: 2px solid var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert.ok { background: rgba(21, 128, 61, 0.14); color: var(--success); border: 1px solid var(--success); }
+    .alert.err { background: rgba(185, 28, 28, 0.14); color: var(--danger); border: 1px solid var(--danger); }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#faf9f6] text-stone-900">
-
-  <!-- Toast / Message Notification Banner -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0"></div>
-
-  <!-- Top Navigation Header -->
-  <header class="bg-gradient-to-l from-brand-950 via-brand-900 to-brand-800 text-white shadow-md sticky top-0 z-40 border-b-2 border-amber-500/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Association Identity -->
-      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('public')">
-        <img id="header-logo" src="11037.png" alt="شعار جمعية الأمل الثقافية قرقابو تيطاوين لخراص" class="w-12 h-12 rounded-full object-cover bg-brand-900 border-2 border-amber-400 shadow-sm shrink-0" />
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" onclick="showSection('home')">
+        <div class="brand-logo" id="headerLogo">أ</div>
         <div>
-          <h1 id="header-assoc-name" class="text-sm sm:text-lg font-extrabold leading-tight text-amber-50">جمعية الأمل الثقافية قرقابو تيطاوين لخراص</h1>
-          <p id="header-assoc-subtitle" class="text-[11px] sm:text-xs text-amber-300 font-semibold">تيطاوين لخراص انزجمير</p>
+          <div class="brand-title" id="headerName" data-i18n="siteTitle">جمعية الأمل الثقافية قرقابو تيطاوين لخراص</div>
+          <div class="brand-sub" data-i18n="subtitle">تراث القرقابو • ثقافة • فن أصيل</div>
         </div>
-      </div>
+      </a>
 
-      <!-- Primary Navigation Tabs -->
-      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
-        <button data-nav="public" onclick="navigateTo('public')" class="nav-btn px-3 py-2 rounded-lg font-semibold transition bg-amber-400 text-stone-950 shadow-xs">
-          الواجهة العامة
-        </button>
-        <button data-nav="verify" onclick="navigateTo('verify')" class="nav-btn px-3 py-2 rounded-lg font-semibold transition hover:bg-brand-800 text-amber-50">
-          التحقق بـ QR
-        </button>
-        <button id="nav-auth-btn" data-nav="auth" onclick="navigateTo('auth')" class="nav-btn px-3 py-2 rounded-lg font-semibold transition hover:bg-brand-800 text-amber-50">
-          دخول / تسجيل
-        </button>
-        <button id="nav-member-btn" data-nav="member" onclick="navigateTo('member')" class="nav-btn hidden px-3 py-2 rounded-lg font-semibold transition hover:bg-brand-800 text-amber-50">
-          فضاء العضو
-        </button>
-        <button id="nav-admin-btn" data-nav="admin" onclick="navigateTo('admin')" class="nav-btn hidden px-3 py-2 rounded-lg font-semibold transition bg-emerald-600 text-white hover:bg-emerald-500">
-          لوحة الإدارة
-        </button>
-        <button id="nav-logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-lg font-semibold transition bg-stone-800 hover:bg-stone-700 text-amber-200 border border-amber-500/30">
-          خروج
-        </button>
+      <nav>
+        <button class="nav-btn active" onclick="showSection('home')" data-i18n="navHome">الرئيسية</button>
+        <button class="nav-btn" onclick="showSection('posts')" data-i18n="navPosts">الأخبار والأنشطة</button>
+        <button class="nav-btn" onclick="showSection('booking')" data-i18n="navBooking">حجز الفرقة</button>
+        <button class="nav-btn" onclick="showSection('membership')" data-i18n="navMembership">العضوية والبطاقة</button>
+        <button class="nav-btn" onclick="showSection('about')" data-i18n="navAbout">عن الجمعية</button>
       </nav>
-    </div>
 
-    <!-- Active Session Strip -->
-    <div id="session-bar" class="hidden bg-brand-950/90 border-t border-amber-500/30 text-xs text-amber-100 px-4 sm:px-6 py-2">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <span id="session-user-info"></span>
-        <span id="session-role-badge" class="px-2.5 py-0.5 rounded-full font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30"></span>
+      <div class="controls">
+        <div class="sync-badge" id="syncBadge">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncText" data-i18n="syncConnecting">جاري الربط...</span>
+        </div>
+        <button class="chip-btn" onclick="cycleLang()" id="langBtn">FR / EN / AR</button>
+        <button class="chip-btn" onclick="toggleTheme()" id="themeBtn">🌓</button>
+        <button class="chip-btn" onclick="toggleAdminLoginBox()" id="adminAccessBtn" data-i18n="adminLogin">الإدارة</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Application View Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="container">
+    <!-- Hero -->
+    <section id="sec-home" class="page-section hero">
+      <div class="hero-card">
+        <div>
+          <h1 id="heroTitle" data-i18n="siteTitle">جمعية الأمل الثقافية قرقابو تيطاوين لخراص</h1>
+          <p id="heroDesc" data-i18n="heroDesc">منصة رسمية للتعريف بتراث القرقابو الأصيل، متابعة الأخبار والفعاليات الثقافية، حجز الفرقة للمناسبات، وتسجيل العضوية والبطاقة الرقمية.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showSection('booking')" data-i18n="bookNow">احجز الفرقة الآن</button>
+            <button class="btn btn-outline" onclick="showSection('membership')" data-i18n="joinUs">طلب انخراط</button>
+          </div>
+        </div>
 
-    <!-- ========================================================= -->
-    <!-- 1. PUBLIC PORTAL VIEW (الواجهة العامة)                    -->
-    <!-- ========================================================= -->
-    <section id="view-public" class="app-view space-y-8">
-      <!-- Hero Banner -->
-      <div class="bg-gradient-to-l from-brand-950 via-brand-900 to-brand-800 text-white rounded-3xl p-6 sm:p-10 shadow-lg border-2 border-amber-500/40 relative overflow-hidden">
-        <div class="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
-          <img id="hero-logo" src="11037.png" alt="شعار الجمعية" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border-4 border-amber-400 shadow-xl bg-brand-950 shrink-0" />
-          <div class="space-y-3 text-center md:text-right flex-1">
-            <span class="inline-block bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold px-3.5 py-1 rounded-full">
-              تيطاوين لخراص انزجمير • المنصة الرسمية
-            </span>
-            <h2 id="hero-assoc-title" class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
-              جمعية الأمل الثقافية قرقابو تيطاوين لخراص
-            </h2>
-            <p id="hero-about-text" class="text-amber-50/90 text-sm sm:text-base leading-relaxed max-w-3xl">
-              الفضاء الرقمي الرسمي لجمعية الأمل الثقافية قرقابو تيطاوين لخراص لإدارة شؤون المنخرطين، توثيق الأنشطة الثقافية والتراثية، واستخراج بطاقات العضوية الرقمية المزودة برمز التحقق QR.
-            </p>
-            <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
-              <button onclick="navigateTo('auth')" class="bg-amber-400 text-stone-950 hover:bg-amber-300 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow transition">
-                طلب الانخراط / تسجيل الدخول
-              </button>
-              <button onclick="navigateTo('verify')" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/40 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
-                التحقق من بطاقة عضو (QR)
-              </button>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statPosts">0</div>
+            <div class="stat-label" data-i18n="statPosts">المنشورات والأنشطة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statMembers">0</div>
+            <div class="stat-label" data-i18n="statMembers">الأعضاء المسجلون</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3</div>
+            <div class="stat-label" data-i18n="statLangs">لغات مدعومة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Supabase</div>
+            <div class="stat-label" data-i18n="statCloud">مزامنة سحابية فورية</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="latestPosts">آخر الأخبار والأنشطة</h2>
+          <button class="btn btn-outline" onclick="showSection('posts')" data-i18n="viewAll">عرض الكل</button>
+        </div>
+        <div class="grid-3" id="homePostsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Posts -->
+    <section id="sec-posts" class="page-section" style="display:none;">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="navPosts">الأخبار والأنشطة</h2>
+        <button class="btn btn-outline" onclick="loadPostsFromCloud()" data-i18n="refresh">تحديث</button>
+      </div>
+      <div class="grid-3" id="allPostsContainer"></div>
+    </section>
+
+    <!-- Booking -->
+    <section id="sec-booking" class="page-section" style="display:none;">
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom: 14px;" data-i18n="bookingTitle">طلب حجز فرقة قرقابو</h2>
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label data-i18n="clientType">نوع الجهة / العميل</label>
+              <select id="bookClientType" required>
+                <option value="أفراد / عرس أو مناسبة">أفراد / عرس أو مناسبة</option>
+                <option value="جمعية أو نادي ثقافي">جمعية أو نادي ثقافي</option>
+                <option value="مؤسسة عمومية أو خاصة">مؤسسة عمومية أو خاصة</option>
+                <option value="مهرجان أو تظاهرة فنية">مهرجان أو تظاهرة فنية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="fullName">الاسم الكامل / اسم الجهة</label>
+              <input type="text" id="bookName" required />
+            </div>
+            <div class="field">
+              <label data-i18n="phone">رقم الهاتف</label>
+              <input type="tel" id="bookPhone" required />
+            </div>
+            <div class="field">
+              <label data-i18n="eventDate">تاريخ المناسبة</label>
+              <input type="date" id="bookDate" required />
+            </div>
+            <div class="field">
+              <label data-i18n="location">المكان / الولاية أو البلدية</label>
+              <input type="text" id="bookLocation" required />
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Public Summary Stats -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">الأعضاء النشطون</p>
-          <p id="pub-stat-active" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">الأخبار والأنشطة</p>
-          <p id="pub-stat-posts" class="text-2xl sm:text-3xl font-extrabold text-brand-800 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">الفعاليات الثقافية</p>
-          <p id="pub-stat-events" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">التحقق الرقمي QR</p>
-          <p class="text-lg sm:text-xl font-extrabold text-emerald-800 mt-2">مفعّل وفوري</p>
-        </div>
-      </div>
-
-      <!-- News, Events & Announcements Filter & Feed -->
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900">الأخبار، الفعاليات والإعلانات</h3>
-            <p class="text-xs sm:text-sm text-stone-500">آخر المستجدات والأنشطة المنشورة من إدارة الجمعية</p>
+          <div class="field">
+            <label data-i18n="notes">تفاصيل إضافية</label>
+            <textarea id="bookNotes"></textarea>
           </div>
-          <div class="flex flex-wrap gap-1.5 bg-white p-1 rounded-xl border border-stone-200 text-xs sm:text-sm">
-            <button onclick="filterPublicPosts('all')" class="post-filter-btn px-3 py-1.5 rounded-lg font-bold bg-brand-800 text-white" data-filter="all">الكل</button>
-            <button onclick="filterPublicPosts('news')" class="post-filter-btn px-3 py-1.5 rounded-lg font-semibold text-stone-600 hover:bg-stone-100" data-filter="news">أخبار</button>
-            <button onclick="filterPublicPosts('event')" class="post-filter-btn px-3 py-1.5 rounded-lg font-semibold text-stone-600 hover:bg-stone-100" data-filter="event">فعاليات</button>
-            <button onclick="filterPublicPosts('announcement')" class="post-filter-btn px-3 py-1.5 rounded-lg font-semibold text-stone-600 hover:bg-stone-100" data-filter="announcement">إعلانات</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-whatsapp" data-i18n="sendWhatsapp">إرسال عبر واتساب</button>
           </div>
-        </div>
-
-        <div id="public-posts-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div class="alert" id="bookingAlert"></div>
+        </form>
       </div>
+    </section>
 
-      <!-- Association Contact & Info Footer Card -->
-      <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs grid md:grid-cols-3 gap-6 text-sm">
-        <div>
-          <h4 class="font-bold text-brand-900 mb-1">عن الجمعية</h4>
-          <p id="footer-about-preview" class="text-stone-600 leading-relaxed"></p>
+    <!-- Membership & Digital ID -->
+    <section id="sec-membership" class="page-section" style="display:none;">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 14px;" data-i18n="memberRegTitle">تسجيل طلب عضوية جديد</h2>
+          <form id="memberForm" onsubmit="submitMembership(event)">
+            <div class="field">
+              <label data-i18n="fullName">الاسم الكامل</label>
+              <input type="text" id="memName" required />
+            </div>
+            <div class="field">
+              <label data-i18n="phone">رقم الهاتف</label>
+              <input type="tel" id="memPhone" required />
+            </div>
+            <div class="field">
+              <label data-i18n="password">كلمة مرور للبطاقة والفضاء</label>
+              <input type="password" id="memPass" required minlength="4" />
+            </div>
+            <div class="field">
+              <label data-i18n="position">الصفة / الدور المقترح</label>
+              <input type="text" id="memPosition" placeholder="عضو / عازف / منظم" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="submitMember">إرسال طلب العضوية</button>
+            <div class="alert" id="memberAlert"></div>
+          </form>
         </div>
-        <div>
-          <h4 class="font-bold text-brand-900 mb-1">بيانات التواصل والمقر</h4>
-          <p id="footer-contact-phone" class="text-stone-600"></p>
-          <p id="footer-contact-email" class="text-stone-600"></p>
-          <p id="footer-contact-address" class="text-stone-600"></p>
-        </div>
-        <div>
-          <h4 class="font-bold text-brand-900 mb-1">التحقق من البطاقة الرقمية</h4>
-          <p class="text-stone-600 leading-relaxed">
-            يمكن التحقق من صحة عضوية أي منتسب في الجمعية عبر مسح رمز QR المطبوع على بطاقته الرقمية أو إدخال رقم العضوية في قسم التحقق.
-          </p>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom: 14px;" data-i18n="digitalCardTitle">البطاقة الرقمية للعضو</h2>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;" data-i18n="digitalCardDesc">أدخل رقم الهاتف المسجل لعرض بطاقة العضوية الرقمية المسجلة في قاعدة البيانات.</p>
+          <div class="field">
+            <label data-i18n="phone">رقم الهاتف</label>
+            <input type="tel" id="lookupPhone" />
+          </div>
+          <button type="button" class="btn btn-outline" onclick="lookupMemberCard()" data-i18n="showCard">عرض البطاقة</button>
+          <div id="memberCardResult"></div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 2. QR VERIFICATION VIEW (صفحة التحقق من العضوية)          -->
-    <!-- ========================================================= -->
-    <section id="view-verify" class="app-view hidden max-w-2xl mx-auto space-y-6">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-5">
-        <div class="flex items-center gap-3.5">
-          <img id="verify-logo" src="11037.png" alt="شعار الجمعية" class="w-14 h-14 rounded-full object-cover border-2 border-amber-500 shrink-0" />
-          <div>
-            <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-full">نظام التحقق الرسمي</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">التحقق من صحة بطاقة العضوية (QR)</h2>
-          </div>
-        </div>
-        <p class="text-sm text-stone-600">
-          أدخل رمز التحقق أو رقم العضوية للتحقق الفوري من حالة العضو وصفته الرسمية داخل الجمعية دون كشف البيانات الخاصة كرقم الهاتف.
+    <!-- About -->
+    <section id="sec-about" class="page-section" style="display:none;">
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom: 12px;" data-i18n="navAbout">عن الجمعية</h2>
+        <p id="aboutTextContent" style="color: var(--muted); margin-bottom: 16px;" data-i18n="defaultAbout">
+          جمعية الأمل الثقافية قرقابو تيطاوين لخراص تعنى بحفظ ونشر التراث الثقافي والفني المرتبط بفن القرقابو وتنظيم الأنشطة الثقافية والاجتماعية.
         </p>
-
-        <form onsubmit="handleVerifySubmit(event)" class="flex flex-col sm:flex-row gap-3">
-          <input
-            id="verify-input"
-            type="text"
-            required
-            placeholder="مثال: AMAL-2026-001 أو رمز QR"
-            class="flex-1 rounded-xl border border-stone-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700"
-          />
-          <button type="submit" class="bg-brand-800 hover:bg-brand-900 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition">
-            تحقق الآن
-          </button>
-        </form>
-
-        <div id="verify-result-box" class="pt-2"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-whatsapp" href="https://wa.me/213673788284" target="_blank" rel="noopener">واتساب 1: 0673788284</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/213696061765" target="_blank" rel="noopener">واتساب 2: 0696061765</a>
+        </div>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 3. AUTH VIEW: REGISTER, LOGIN, RECOVERY                   -->
-    <!-- ========================================================= -->
-    <section id="view-auth" class="app-view hidden max-w-xl mx-auto">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs space-y-6">
-        <!-- Auth Mode Switcher -->
-        <div class="grid grid-cols-3 gap-1.5 bg-stone-100 p-1.5 rounded-xl text-xs sm:text-sm font-bold">
-          <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="auth-tab py-2 rounded-lg bg-white text-brand-900 shadow-xs">
-            حساب جديد
-          </button>
-          <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="auth-tab py-2 rounded-lg text-stone-600">
-            تسجيل الدخول
-          </button>
-          <button type="button" id="auth-tab-recover" onclick="switchAuthTab('recover')" class="auth-tab py-2 rounded-lg text-stone-600">
-            استعادة كلمة المرور
-          </button>
-        </div>
-
-        <div id="auth-alert" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
-
-        <!-- Register Form -->
-        <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4">
-          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
-            <strong>تنويه هام:</strong> بعد إرسال طلب التسجيل يبقى الحساب <strong>قيد المراجعة</strong> ولا يتم تفعيله إلا بعد موافقة إدارة الجمعية. يُمنع تكرار التسجيل بنفس رقم الهاتف.
+    <!-- Admin Login Box (Hidden by default) -->
+    <section id="adminLoginBox" class="page-section" style="display:none;">
+      <div class="card" style="max-width: 440px; margin: 0 auto;">
+        <h2 class="section-title" style="margin-bottom: 12px;" data-i18n="adminLoginTitle">دخول الإدارة</h2>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="field">
+            <label>البريد الإلكتروني للإدارة</label>
+            <input type="email" id="adminEmail" required placeholder="admin@alamal-qarqabo.dz" />
           </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-bold mb-1">الاسم <span class="text-rose-600">*</span></label>
-              <input id="reg-first-name" type="text" required placeholder="أدخل الاسم" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold mb-1">اللقب <span class="text-rose-600">*</span></label>
-              <input id="reg-last-name" type="text" required placeholder="أدخل اللقب" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-            </div>
+          <div class="field">
+            <label data-i18n="password">كلمة المرور</label>
+            <input type="password" id="adminPassword" required />
           </div>
-
-          <div>
-            <label class="block text-sm font-bold mb-1">رقم الهاتف <span class="text-rose-600">*</span></label>
-            <input id="reg-phone" type="tel" required placeholder="0600000000" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-bold mb-1">كلمة المرور <span class="text-rose-600">*</span></label>
-            <input id="reg-password" type="password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-
-          <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl text-sm transition shadow-xs">
-            إرسال طلب التسجيل للمراجعة
-          </button>
-        </form>
-
-        <!-- Login Form -->
-        <form id="form-login" onsubmit="handleLogin(event)" class="hidden space-y-4">
-          <div>
-            <label class="block text-sm font-bold mb-1">رقم الهاتف</label>
-            <input id="login-phone" type="tel" required placeholder="أدخل رقم الهاتف" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-
-          <div>
-            <label class="block text-sm font-bold mb-1">كلمة المرور</label>
-            <input id="login-password" type="password" required placeholder="أدخل كلمة المرور" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-
-          <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl text-sm transition shadow-xs">
-            تسجيل الدخول
-          </button>
-
-          <!-- Default Admin Access Info Box -->
-          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-xs text-stone-700 space-y-1">
-            <p class="font-extrabold text-brand-900">بيانات دخول المدير الافتراضية (للتشغيل الأول):</p>
-            <p>• <strong>رقم الهاتف:</strong> <span class="font-mono font-bold text-stone-900">0600000000</span></p>
-            <p>• <strong>كلمة المرور:</strong> <span class="font-mono font-bold text-stone-900">admin123</span></p>
-            <p class="text-[11px] text-stone-500 pt-0.5">يُنصح بتحديث الاسم وكلمة المرور من «فضاء العضو» بعد الدخول الأول.</p>
-          </div>
-        </form>
-
-        <!-- Password Recovery Form -->
-        <form id="form-recover" onsubmit="handleRecoverPassword(event)" class="hidden space-y-4">
-          <p class="text-xs sm:text-sm text-stone-600">
-            أدخل رقم هاتفك المسجل لتعيين كلمة مرور جديدة مباشرة بعد التحقق من وجود الحساب.
-          </p>
-          <div>
-            <label class="block text-sm font-bold mb-1">رقم الهاتف المسجل</label>
-            <input id="recover-phone" type="tel" required placeholder="0600000000" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-          <div>
-            <label class="block text-sm font-bold mb-1">كلمة المرور الجديدة</label>
-            <input id="recover-new-password" type="password" required minlength="6" placeholder="كلمة مرور جديدة (6 أحرف فأكثر)" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-          <button type="submit" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-bold py-3 rounded-xl text-sm transition">
-            تحديث كلمة المرور
-          </button>
+          <button type="submit" class="btn btn-primary" data-i18n="loginBtn">دخول</button>
+          <div class="alert" id="adminLoginAlert"></div>
         </form>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 4. MEMBER PERSONAL SPACE (الفضاء الشخصي للعضو)           -->
-    <!-- ========================================================= -->
-    <section id="view-member" class="app-view hidden space-y-8">
-      <!-- Member Sub-Tabs -->
-      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-stone-200 shadow-xs text-xs sm:text-sm">
-        <button onclick="switchMemberTab('card')" data-mtab="card" class="mtab-btn px-4 py-2 rounded-xl font-bold bg-brand-800 text-white">
-          بطاقة العضوية الرقمية
-        </button>
-        <button onclick="switchMemberTab('profile')" data-mtab="profile" class="mtab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100">
-          البيانات الشخصية
-        </button>
-        <button onclick="switchMemberTab('tickets')" data-mtab="tickets" class="mtab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100">
-          راسل الإدارة
-        </button>
-        <button onclick="switchMemberTab('notifications')" data-mtab="notifications" class="mtab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100">
-          الإشعارات والتنبيهات
-        </button>
+    <!-- Admin Dashboard (Hidden until login) -->
+    <section id="adminPanel" class="page-section card">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="adminPanelTitle">لوحة إدارة الجمعية (مزامنة سحابية)</h2>
+        <button class="btn btn-outline" onclick="logoutAdmin()" data-i18n="logoutBtn">خروج</button>
       </div>
 
-      <!-- Member Tab A: Digital Membership Card -->
-      <div id="mtab-card" class="member-tab space-y-6">
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">بطاقة العضوية الرقمية</h2>
-              <p class="text-xs sm:text-sm text-stone-500">
-                تتضمن شعار الجمعية وبيانات العضوية المعتمدة ورمز QR للتحقق الفوري. الصفة ورقم العضوية يُحددان من الإدارة فقط.
-              </p>
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card" style="background: var(--surface-2);">
+          <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px;" data-i18n="addPostTitle">نشر خبر أو نشاط جديد</h3>
+          <form onsubmit="createCloudPost(event)">
+            <div class="field">
+              <label data-i18n="postTitle">العنوان</label>
+              <input type="text" id="newPostTitle" required />
             </div>
-            <div class="flex flex-wrap gap-2.5">
-              <button onclick="downloadCardAsPNG()" class="bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
-                تنزيل صورة (PNG)
-              </button>
-              <button onclick="window.print()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
-                طباعة / حفظ (PDF)
-              </button>
+            <div class="field">
+              <label data-i18n="postCategory">التصنيف</label>
+              <select id="newPostCategory">
+                <option value="news">خبر</option>
+                <option value="event">نشاط / مهرجان</option>
+                <option value="announcement">إعلان</option>
+              </select>
             </div>
-          </div>
-
-          <!-- Printable / Exportable Membership Card -->
-          <div class="flex justify-center py-2">
-            <div id="printable-card-area" class="w-full max-w-xl rounded-3xl bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white p-6 sm:p-7 shadow-xl border-2 border-amber-400/70 relative overflow-hidden">
-              <div class="flex items-start justify-between gap-3 border-b border-amber-300/25 pb-4">
-                <div class="flex items-center gap-3">
-                  <img id="card-assoc-logo" src="11037.png" alt="شعار الجمعية" class="w-14 h-14 rounded-full object-cover bg-brand-950 border-2 border-amber-400 shrink-0" />
-                  <div>
-                    <p class="text-[11px] text-amber-300 font-bold">بطاقة عضوية إلكترونية رسمية</p>
-                    <h3 id="card-assoc-name" class="text-sm sm:text-base font-extrabold leading-snug text-white">جمعية الأمل الثقافية قرقابو تيطاوين لخراص</h3>
-                  </div>
-                </div>
-                <span id="card-status-badge" class="bg-emerald-500/25 border border-emerald-300/50 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full shrink-0">
-                  عضوية نشطة
-                </span>
-              </div>
-
-              <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-4 w-full sm:w-auto">
-                  <img id="card-member-avatar" src="" alt="صورة العضو" class="w-20 h-20 rounded-2xl object-cover bg-white/15 border-2 border-amber-300/60 shrink-0 hidden" />
-                  <div id="card-member-avatar-fallback" class="w-20 h-20 rounded-2xl bg-white/10 border-2 border-amber-300/50 flex items-center justify-center text-3xl font-extrabold text-amber-200 shrink-0">
-                    ع
-                  </div>
-                  <div class="space-y-1">
-                    <p id="card-full-name" class="text-xl font-extrabold tracking-tight text-white">—</p>
-                    <p id="card-position" class="text-sm font-bold text-amber-300">—</p>
-                    <p class="text-xs text-amber-100/90">رقم العضوية: <span id="card-member-number" class="font-mono font-bold text-white">—</span></p>
-                    <p class="text-xs text-amber-100/80">تاريخ الانضمام: <span id="card-joined-date" class="font-mono text-white">—</span></p>
-                  </div>
-                </div>
-
-                <!-- Real QR Code Box -->
-                <div class="bg-white text-stone-900 p-2.5 rounded-2xl flex flex-col items-center justify-center shrink-0 shadow-md border-2 border-amber-400">
-                  <div id="card-qr-container" class="w-24 h-24 flex items-center justify-center"></div>
-                  <span class="text-[10px] font-extrabold text-brand-900 mt-1">امسح للتحقق</span>
-                </div>
-              </div>
-
-              <div class="mt-5 pt-3 border-t border-amber-300/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-200">
-                <span>رمز التحقق: <strong id="card-qr-code-text" class="font-mono text-white"></strong></span>
-                <span>تيطاوين لخراص انزجمير</span>
-              </div>
+            <div class="field">
+              <label data-i18n="postContent">المحتوى</label>
+              <textarea id="newPostContent" required></textarea>
             </div>
-          </div>
+            <button type="submit" class="btn btn-primary" data-i18n="publishBtn">نشر الآن</button>
+            <div class="alert" id="adminPostAlert"></div>
+          </form>
         </div>
-      </div>
 
-      <!-- Member Tab B: Personal Info & Allowed Edits -->
-      <div id="mtab-profile" class="member-tab hidden">
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs max-w-2xl space-y-6">
-          <div>
-            <h2 class="text-xl font-extrabold text-stone-900">البيانات الشخصية</h2>
-            <p class="text-xs sm:text-sm text-stone-500">يمكنك تحديث الاسم واللقب أو صورتك الشخصية أو كلمة مرورك. الصفة ورقم العضوية وحالة الحساب تحددها الإدارة فقط.</p>
-          </div>
-
-          <!-- Read-Only Official Fields -->
-          <div class="grid sm:grid-cols-2 gap-4 bg-stone-50 p-4 rounded-xl border border-stone-200 text-sm">
-            <div>
-              <span class="text-xs text-stone-500 block">رقم الهاتف (معرّف الدخول)</span>
-              <span id="prof-readonly-phone" class="font-mono font-bold text-stone-900"></span>
+        <div class="card" style="background: var(--surface-2);">
+          <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px;" data-i18n="settingsTitle">إعدادات الجمعية والهوية</h3>
+          <form onsubmit="saveCloudSettings(event)">
+            <div class="field">
+              <label data-i18n="assocNameLabel">اسم الجمعية</label>
+              <input type="text" id="setAssocName" value="جمعية الأمل الثقافية قرقابو تيطاوين لخراص" required />
             </div>
-            <div>
-              <span class="text-xs text-stone-500 block">الصفة داخل الجمعية (للعرض فقط)</span>
-              <span id="prof-readonly-position" class="font-bold text-brand-800"></span>
+            <div class="field">
+              <label data-i18n="logoUrlLabel">رابط الشعار (URL)</label>
+              <input type="url" id="setLogoUrl" placeholder="https://..." />
             </div>
-            <div>
-              <span class="text-xs text-stone-500 block">رقم العضوية</span>
-              <span id="prof-readonly-number" class="font-mono text-xs font-bold text-stone-800"></span>
+            <div class="field">
+              <label data-i18n="aboutLabel">نبذة عن الجمعية</label>
+              <textarea id="setAboutText"></textarea>
             </div>
-            <div>
-              <span class="text-xs text-stone-500 block">تاريخ الانضمام</span>
-              <span id="prof-readonly-joined" class="font-mono text-xs font-bold text-stone-800"></span>
-            </div>
-          </div>
-
-          <!-- Editable Member Fields Form -->
-          <form onsubmit="handleMemberProfileUpdate(event)" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-bold mb-1">الاسم</label>
-                <input id="prof-first-name" type="text" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-sm font-bold mb-1">اللقب</label>
-                <input id="prof-last-name" type="text" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold mb-1">الصورة الشخصية (اختيارية)</label>
-              <input id="prof-avatar-file" type="file" accept="image/*" onchange="handleAvatarUpload(event)" class="block w-full text-xs text-stone-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-800 hover:file:bg-brand-100" />
-              <input id="prof-avatar-url" type="text" placeholder="أو أدخل رابط صورة مباشرة (اختياري)" class="mt-2 w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs" />
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold mb-1">البريد الإلكتروني (اختياري)</label>
-              <input id="prof-email" type="email" placeholder="member@example.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
-            </div>
-
-            <div>
-              <label class="block text-sm font-bold mb-1">تغيير كلمة المرور (اتركه فارغاً إذا لا تريد التغيير)</label>
-              <input id="prof-new-password" type="password" minlength="6" placeholder="كلمة مرور جديدة (6 أحرف على الأقل)" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
-            </div>
-
-            <button type="submit" class="bg-brand-800 hover:bg-brand-900 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition">
-              حفظ التعديلات
-            </button>
+            <button type="submit" class="btn btn-primary" data-i18n="saveSettingsBtn">حفظ الإعدادات</button>
+            <div class="alert" id="adminSettingsAlert"></div>
           </form>
         </div>
       </div>
 
-      <!-- Member Tab C: «راسل الإدارة» Ticket System -->
-      <div id="mtab-tickets" class="member-tab hidden">
-        <div class="grid lg:grid-cols-2 gap-6">
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-            <h3 class="text-lg font-extrabold text-stone-900">«راسل الإدارة» — إرسال رسالة جديدة</h3>
-            <p class="text-xs text-stone-500">أرسل شكوى، أبلغ عن مشكلة تقنية، أو قدم استفساراً أو اقتراحاً وتابع حالة الرد.</p>
-
-            <form onsubmit="handleCreateTicket(event)" class="space-y-4">
-              <div>
-                <label class="block text-sm font-bold mb-1">نوع الرسالة</label>
-                <select id="ticket-type" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm bg-white">
-                  <option value="استفسار">استفسار</option>
-                  <option value="اقتراح">اقتراح</option>
-                  <option value="شكوى">شكوى</option>
-                  <option value="مشكلة تقنية">مشكلة تقنية</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-sm font-bold mb-1">موضوع الرسالة</label>
-                <input id="ticket-subject" type="text" required placeholder="عنوان مختصر وواضح" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-sm font-bold mb-1">التفاصيل</label>
-                <textarea id="ticket-details" rows="4" required placeholder="اكتب تفاصيل رسالتك بوضوح..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm"></textarea>
-              </div>
-              <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                إرسال إلى الإدارة
-              </button>
-            </form>
-          </div>
-
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-            <h3 class="text-lg font-extrabold text-stone-900">رسائلي ومتابعة حالتها</h3>
-            <div id="member-tickets-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Member Tab D: Notifications & Announcements -->
-      <div id="mtab-notifications" class="member-tab hidden">
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-          <h3 class="text-lg font-extrabold text-stone-900">الإشعارات والتنبيهات</h3>
-          <div id="member-notifications-list" class="space-y-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 5. ADMIN & MODERATOR DASHBOARD (لوحة تحكم الإدارة)        -->
-    <!-- ========================================================= -->
-    <section id="view-admin" class="app-view hidden space-y-8">
-      <!-- Statistics Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">العدد الإجمالي للأعضاء</p>
-          <p id="adm-stat-total" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">عدد الأعضاء النشطين</p>
-          <p id="adm-stat-active" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">طلبات التسجيل المعلقة</p>
-          <p id="adm-stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs">
-          <p class="text-xs text-stone-500 font-semibold">الأعضاء الجدد (آخر 30 يوماً)</p>
-          <p id="adm-stat-new" class="text-2xl sm:text-3xl font-extrabold text-brand-800 mt-1">0</p>
-        </div>
-      </div>
-
-      <!-- Admin Navigation Tabs -->
-      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-stone-200 shadow-xs text-xs sm:text-sm">
-        <button onclick="switchAdminTab('members')" data-atab="members" class="atab-btn px-4 py-2 rounded-xl font-bold bg-brand-800 text-white">
-          إدارة الأعضاء والطلبات
-        </button>
-        <button onclick="switchAdminTab('tickets')" data-atab="tickets" class="atab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100">
-          رسائل «راسل الإدارة»
-        </button>
-        <button onclick="switchAdminTab('content')" data-atab="content" class="atab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100">
-          إدارة الأخبار والمحتوى
-        </button>
-        <button onclick="switchAdminTab('settings')" data-atab="settings" class="atab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100">
-          إعدادات الجمعية والنسخ الاحتياطي
-        </button>
-      </div>
-
-      <!-- Admin Tab 1: Members & Registration Requests Management -->
-      <div id="atab-members" class="admin-tab space-y-6">
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-xl font-extrabold text-stone-900">إدارة الأعضاء وطلبات الانضمام</h3>
-              <p class="text-xs text-stone-500">الموافقة تمنح رقم عضوية وتاريخ انضمام وتفعّل الحساب. الصلاحيات مقيدة حسب الدور.</p>
-            </div>
-            <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-              <input id="admin-member-search" type="text" oninput="renderAdminMembers()" placeholder="بحث بالاسم أو رقم الهاتف..." class="rounded-xl border border-stone-300 px-3.5 py-2 text-xs sm:text-sm flex-1 sm:w-64" />
-              <select id="admin-member-status-filter" onchange="renderAdminMembers()" class="rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm bg-white">
-                <option value="all">جميع الحالات</option>
-                <option value="pending">قيد المراجعة (معلق)</option>
-                <option value="active">نشط</option>
-                <option value="suspended">معطل</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm text-right border-collapse">
-              <thead>
-                <tr class="border-b border-stone-200 text-stone-500 bg-stone-50">
-                  <th class="py-3 px-3 rounded-tr-xl">العضو</th>
-                  <th class="py-3 px-3">رقم الهاتف</th>
-                  <th class="py-3 px-3">رقم العضوية</th>
-                  <th class="py-3 px-3">الصفة / المنصب</th>
-                  <th class="py-3 px-3">الدور والصلاحيات</th>
-                  <th class="py-3 px-3">الحالة</th>
-                  <th class="py-3 px-3 rounded-tl-xl">الإجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="admin-members-tbody" class="divide-y divide-stone-100"></tbody>
-            </table>
-          </div>
-          <div id="admin-members-empty-note" class="hidden text-center text-xs sm:text-sm text-stone-500 bg-stone-50 border border-stone-200 rounded-xl p-4">
-            لا يوجد أعضاء مسجلون بعد باستثناء حساب المدير العام.
-          </div>
-        </div>
-      </div>
-
-      <!-- Admin Tab 2: Tickets Management -->
-      <div id="atab-tickets" class="admin-tab hidden">
-        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-xl font-extrabold text-stone-900">صندوق رسائل الأعضاء («راسل الإدارة»)</h3>
-            <select id="admin-ticket-filter" onchange="renderAdminTickets()" class="rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm bg-white">
-              <option value="all">جميع الحالات</option>
-              <option value="جديد">جديد</option>
-              <option value="قيد المعالجة">قيد المعالجة</option>
-              <option value="تمت الإجابة">تمت الإجابة</option>
-              <option value="مغلق">مغلق</option>
-            </select>
-          </div>
-          <div id="admin-tickets-list" class="space-y-4"></div>
-        </div>
-      </div>
-
-      <!-- Admin Tab 3: News, Events & Announcements CMS -->
-      <div id="atab-content" class="admin-tab hidden">
-        <div class="grid lg:grid-cols-3 gap-6">
-          <!-- Add / Edit Post Form -->
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-            <h3 id="post-form-title" class="text-lg font-extrabold text-stone-900">نشر خبر أو فعالية أو إعلان</h3>
-            <form onsubmit="handleSavePost(event)" class="space-y-3.5">
-              <input id="post-edit-id" type="hidden" />
-              <div>
-                <label class="block text-xs font-bold mb-1">التصنيف</label>
-                <select id="post-category" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white">
-                  <option value="news">خبر</option>
-                  <option value="event">فعالية / نشاط</option>
-                  <option value="announcement">إعلان</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">العنوان</label>
-                <input id="post-title" type="text" required placeholder="عنوان المنشور" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">رابط صورة أو فيديو (اختياري)</label>
-                <input id="post-media" type="url" placeholder="https://..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">المحتوى والتفاصيل</label>
-                <textarea id="post-content" rows="4" required placeholder="اكتب تفاصيل الخبر أو النشاط..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm"></textarea>
-              </div>
-              <div class="flex gap-2">
-                <button type="submit" class="flex-1 bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                  حفظ ونشر
-                </button>
-                <button type="button" onclick="resetPostForm()" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50">
-                  إلغاء
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Existing Posts List -->
-          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-            <h3 class="text-lg font-extrabold text-stone-900">المنشورات الحالية</h3>
-            <div id="admin-posts-list" class="space-y-3"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Admin Tab 4: Association Settings, Moderator Permissions & Backup -->
-      <div id="atab-settings" class="admin-tab hidden space-y-6">
-        <div class="grid lg:grid-cols-2 gap-6">
-          <!-- Association Identity & Contact -->
-          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
-            <h3 class="text-lg font-extrabold text-stone-900">هوية الجمعية وبيانات التواصل</h3>
-            <form onsubmit="handleSaveSettings(event)" class="space-y-3.5">
-              <div>
-                <label class="block text-xs font-bold mb-1">اسم الجمعية</label>
-                <input id="set-assoc-name" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">الشعار الفرعي / المنطقة</label>
-                <input id="set-assoc-subtitle" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">تغيير شعار الجمعية (اختياري)</label>
-                <input id="set-logo-file" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs text-stone-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-800" />
-                <input id="set-logo-url" type="text" placeholder="مسار الشعار الافتراضي: 11037.png" class="mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">نبذة تعريفية عن الجمعية</label>
-                <textarea id="set-about" rows="3" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm"></textarea>
-              </div>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold mb-1">هاتف الجمعية</label>
-                  <input id="set-phone" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">البريد الإلكتروني</label>
-                  <input id="set-email" type="email" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">العنوان / المقر</label>
-                <input id="set-address" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-              </div>
-              <button type="submit" class="bg-brand-800 hover:bg-brand-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
-                حفظ إعدادات المنصة
-              </button>
-            </form>
-          </div>
-
-          <!-- Moderator Permissions, Backup/Restore & Factory Reset -->
-          <div class="space-y-6">
-            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-3">
-              <h3 class="text-lg font-extrabold text-stone-900">صلاحيات المشرفين (Moderators)</h3>
-              <p class="text-xs text-stone-500">حدد الصلاحيات الممنوحة لدور "المشرف". صلاحية الموافقة على العضوية وحذف الحسابات وتغيير الإعدادات تبقى حصرية للمدير العام.</p>
-              <label class="flex items-center gap-2.5 text-sm font-semibold pt-1">
-                <input id="perm-mod-content" type="checkbox" onchange="updateModPermissions()" class="w-4 h-4 accent-brand-800" />
-                <span>إدارة الأخبار والفعاليات والإعلانات</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-sm font-semibold">
-                <input id="perm-mod-tickets" type="checkbox" onchange="updateModPermissions()" class="w-4 h-4 accent-brand-800" />
-                <span>الرد على رسائل «راسل الإدارة» وتحديث حالتها</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-sm font-semibold">
-                <input id="perm-mod-view-members" type="checkbox" onchange="updateModPermissions()" class="w-4 h-4 accent-brand-800" />
-                <span>الاطلاع على قائمة الأعضاء</span>
-              </label>
-            </div>
-
-            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-3">
-              <h3 class="text-lg font-extrabold text-stone-900">النسخ الاحتياطي واستعادة البيانات</h3>
-              <p class="text-xs text-stone-500">صدّر نسخة احتياطية كاملة بصيغة JSON أو استعد نسخة محفوظة لحماية بيانات الأعضاء والرسائل والمحتوى.</p>
-              <div class="flex flex-wrap gap-2.5 pt-1">
-                <button type="button" onclick="exportBackupJSON()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                  تحميل نسخة احتياطية (JSON)
-                </button>
-                <label class="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer transition">
-                  استعادة نسخة (JSON)
-                  <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-                </label>
-              </div>
-            </div>
-
-            <div class="bg-rose-50/70 rounded-2xl p-6 border border-rose-200 space-y-3">
-              <h3 class="text-lg font-extrabold text-rose-900">إعادة ضبط المنصة كجديدة</h3>
-              <p class="text-xs text-rose-800 leading-relaxed">
-                يعيد هذا الخيار مسح جميع البيانات المؤقتة وإرجاع المنصة إلى حالتها الافتراضية النظيفة (مع الإبقاء على حساب المدير العام الافتراضي وهوية جمعية الأمل الثقافية قرقابو تيطاوين لخراص).
-              </p>
-              <button type="button" onclick="factoryResetPlatform()" class="bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                إعادة ضبط المنصة كجديدة
-              </button>
-            </div>
-          </div>
-        </div>
+      <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 10px;" data-i18n="membersListTitle">طلبات العضوية والأعضاء</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الاسم</th>
+              <th>الهاتف</th>
+              <th>الصفة</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminMembersBody"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
+  <footer>
+    <div class="container footer-grid">
+      <div id="footerName" data-i18n="siteTitle">جمعية الأمل الثقافية قرقابو تيطاوين لخراص</div>
+      <div>
+        <a href="https://wa.me/213673788284" target="_blank" rel="noopener">0673788284</a> •
+        <a href="https://wa.me/213696061765" target="_blank" rel="noopener">0696061765</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // =========================================================================
-    // 1. EMBEDDED SVG FALLBACK + DEFAULT LOGO ('11037.png')
-    // =========================================================================
-    const DEFAULT_LOGO_PATH = '11037.png';
-    const FALLBACK_EMBLEM_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-        <defs>
-          <radialGradient id="redRing" cx="50%" cy="50%" r="50%">
-            <stop offset="65%" stop-color="#b91c1c"/>
-            <stop offset="100%" stop-color="#651313"/>
-          </radialGradient>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e3a8a"/>
-            <stop offset="100%" stop-color="#60a5fa"/>
-          </linearGradient>
-        </defs>
-        <circle cx="150" cy="150" r="146" fill="url(#redRing)" stroke="#eab308" stroke-width="5"/>
-        <circle cx="150" cy="150" r="102" fill="url(#sky)" stroke="#eab308" stroke-width="5"/>
-        <path d="M52 185 Q115 162 175 182 Q215 170 248 185 A100 100 0 0 1 52 185 Z" fill="#f3d08a"/>
-        <rect x="144" y="118" width="12" height="62" rx="4" fill="#78350f"/>
-        <path d="M150 118 C122 92 98 102 88 122 C110 112 132 114 150 118 Z" fill="#15803d"/>
-        <path d="M150 118 C178 92 202 102 212 122 C190 112 168 114 150 118 Z" fill="#15803d"/>
-        <path d="M150 116 C130 78 106 80 96 96 C116 92 134 102 150 116 Z" fill="#16a34a"/>
-        <path d="M150 116 C170 78 194 80 204 96 C184 92 166 102 150 116 Z" fill="#16a34a"/>
-        <rect x="108" y="176" width="24" height="18" rx="4" fill="#b45309" stroke="#fef3c7" stroke-width="1.5"/>
-        <circle cx="174" cy="186" r="7" fill="#1c1917" stroke="#9ca3af" stroke-width="1"/>
-        <circle cx="188" cy="184" r="7" fill="#1c1917" stroke="#9ca3af" stroke-width="1"/>
-        <text x="150" y="34" text-anchor="middle" fill="#22c55e" font-family="Cairo, sans-serif" font-weight="800" font-size="16">جمعية الأمل الثقافية قرقابو</text>
-        <text x="150" y="278" text-anchor="middle" fill="#22c55e" font-family="Cairo, sans-serif" font-weight="800" font-size="15">تيطاوين لخراص انزجمير</text>
-      </svg>
-    `);
+    const WHATSAPP_NUMBERS = ["213673788284", "213696061765"];
+    const ADMIN_AUTH_EMAIL = "admin@alamal-qarqabo.dz";
 
-    function applyLogoToElement(imgEl, logoSrc) {
-      if (!imgEl) return;
-      imgEl.onerror = function () {
-        if (this.src !== FALLBACK_EMBLEM_SVG) {
-          this.src = FALLBACK_EMBLEM_SVG;
-        }
-      };
-      imgEl.src = logoSrc || DEFAULT_LOGO_PATH;
-    }
-
-    // =========================================================================
-    // 2. CLEAN DEFAULT STATE ('افتراضية جديدة' — NO DUMMY DATA)
-    // =========================================================================
-    const STORAGE_KEY = 'amal_qarqabou_platform_clean_v1';
-
-    function hashPasswordSimple(pw) {
-      let hash = 0;
-      const str = 'amal_qarqabou_salt_' + pw;
-      for (let i = 0; i < str.length; i++) {
-        const chr = str.charCodeAt(i);
-        hash = ((hash << 5) - hash) + chr;
-        hash |= 0;
+    const I18N = {
+      ar: {
+        siteTitle: "جمعية الأمل الثقافية قرقابو تيطاوين لخراص",
+        subtitle: "تراث القرقابو • ثقافة • فن أصيل",
+        navHome: "الرئيسية",
+        navPosts: "الأخبار والأنشطة",
+        navBooking: "حجز الفرقة",
+        navMembership: "العضوية والبطاقة",
+        navAbout: "عن الجمعية",
+        adminLogin: "الإدارة",
+        syncConnecting: "جاري الربط...",
+        syncOk: "متصل بـ Supabase",
+        syncErr: "تعذر الاتصال",
+        heroDesc: "منصة رسمية للتعريف بتراث القرقابو الأصيل، متابعة الأخبار والفعاليات الثقافية، حجز الفرقة للمناسبات، وتسجيل العضوية والبطاقة الرقمية.",
+        bookNow: "احجز الفرقة الآن",
+        joinUs: "طلب انخراط",
+        statPosts: "المنشورات والأنشطة",
+        statMembers: "الأعضاء المسجلون",
+        statLangs: "لغات مدعومة",
+        statCloud: "مزامنة سحابية فورية",
+        latestPosts: "آخر الأخبار والأنشطة",
+        viewAll: "عرض الكل",
+        refresh: "تحديث",
+        bookingTitle: "طلب حجز فرقة قرقابو",
+        clientType: "نوع الجهة / العميل",
+        fullName: "الاسم الكامل",
+        phone: "رقم الهاتف",
+        eventDate: "تاريخ المناسبة",
+        location: "المكان / الولاية أو البلدية",
+        notes: "تفاصيل إضافية",
+        sendWhatsapp: "إرسال عبر واتساب",
+        memberRegTitle: "تسجيل طلب عضوية جديد",
+        password: "كلمة المرور",
+        position: "الصفة / الدور",
+        submitMember: "إرسال طلب العضوية",
+        digitalCardTitle: "البطاقة الرقمية للعضو",
+        digitalCardDesc: "أدخل رقم الهاتف المسجل لعرض بطاقة العضوية الرقمية المسجلة في قاعدة البيانات.",
+        showCard: "عرض البطاقة",
+        defaultAbout: "جمعية الأمل الثقافية قرقابو تيطاوين لخراص تعنى بحفظ ونشر التراث الثقافي والفني المرتبط بفن القرقابو وتنظيم الأنشطة الثقافية والاجتماعية.",
+        adminLoginTitle: "دخول الإدارة",
+        loginBtn: "دخول",
+        adminPanelTitle: "لوحة إدارة الجمعية (مزامنة سحابية)",
+        logoutBtn: "خروج",
+        addPostTitle: "نشر خبر أو نشاط جديد",
+        postTitle: "العنوان",
+        postCategory: "التصنيف",
+        postContent: "المحتوى",
+        publishBtn: "نشر الآن",
+        settingsTitle: "إعدادات الجمعية والهوية",
+        assocNameLabel: "اسم الجمعية",
+        logoUrlLabel: "رابط الشعار (URL)",
+        aboutLabel: "نبذة عن الجمعية",
+        saveSettingsBtn: "حفظ الإعدادات",
+        membersListTitle: "طلبات العضوية والأعضاء",
+        emptyPosts: "لا توجد منشورات حالياً."
+      },
+      fr: {
+        siteTitle: "Association Amal Culturelle Qarqabou Titaouine Lekhras",
+        subtitle: "Patrimoine Qarqabou • Culture • Arts",
+        navHome: "Accueil",
+        navPosts: "Actualités",
+        navBooking: "Réservation",
+        navMembership: "Adhésion & Carte",
+        navAbout: "À propos",
+        adminLogin: "Admin",
+        syncConnecting: "Connexion...",
+        syncOk: "Connecté à Supabase",
+        syncErr: "Erreur connexion",
+        heroDesc: "Plateforme officielle dédiée au patrimoine Qarqabou, aux actualités culturelles, à la réservation de la troupe et à l'adhésion.",
+        bookNow: "Réserver la troupe",
+        joinUs: "Demander l'adhésion",
+        statPosts: "Publications",
+        statMembers: "Membres inscrits",
+        statLangs: "Langues",
+        statCloud: "Synchro Cloud",
+        latestPosts: "Dernières actualités",
+        viewAll: "Tout voir",
+        refresh: "Actualiser",
+        bookingTitle: "Demande de réservation de la troupe",
+        clientType: "Type de demandeur",
+        fullName: "Nom complet",
+        phone: "Téléphone",
+        eventDate: "Date de l'événement",
+        location: "Lieu / Wilaya",
+        notes: "Détails supplémentaires",
+        sendWhatsapp: "Envoyer via WhatsApp",
+        memberRegTitle: "Nouvelle demande d'adhésion",
+        password: "Mot de passe",
+        position: "Rôle / Fonction",
+        submitMember: "Envoyer la demande",
+        digitalCardTitle: "Carte numérique du membre",
+        digitalCardDesc: "Entrez le numéro de téléphone enregistré pour afficher la carte du membre.",
+        showCard: "Afficher la carte",
+        defaultAbout: "Association Amal Culturelle Qarqabou Titaouine Lekhras dédiée à la préservation et au rayonnement du patrimoine culturel et artistique.",
+        adminLoginTitle: "Connexion Admin",
+        loginBtn: "Connexion",
+        adminPanelTitle: "Tableau d'administration",
+        logoutBtn: "Déconnexion",
+        addPostTitle: "Publier une actualité",
+        postTitle: "Titre",
+        postCategory: "Catégorie",
+        postContent: "Contenu",
+        publishBtn: "Publier",
+        settingsTitle: "Paramètres de l'association",
+        assocNameLabel: "Nom de l'association",
+        logoUrlLabel: "URL du logo",
+        aboutLabel: "À propos",
+        saveSettingsBtn: "Enregistrer",
+        membersListTitle: "Membres & demandes",
+        emptyPosts: "Aucune publication pour le moment."
+      },
+      en: {
+        siteTitle: "Association Amal Culturelle Qarqabou Titaouine Lekhras",
+        subtitle: "Qarqabou Heritage • Culture • Art",
+        navHome: "Home",
+        navPosts: "News & Events",
+        navBooking: "Book Troupe",
+        navMembership: "Membership & ID",
+        navAbout: "About",
+        adminLogin: "Admin",
+        syncConnecting: "Connecting...",
+        syncOk: "Supabase Connected",
+        syncErr: "Connection Error",
+        heroDesc: "Official platform for Qarqabou heritage, cultural news and events, troupe booking, and digital membership cards.",
+        bookNow: "Book Troupe Now",
+        joinUs: "Apply for Membership",
+        statPosts: "Posts & Events",
+        statMembers: "Registered Members",
+        statLangs: "Languages",
+        statCloud: "Live Cloud Sync",
+        latestPosts: "Latest News & Events",
+        viewAll: "View All",
+        refresh: "Refresh",
+        bookingTitle: "Qarqabou Troupe Booking Request",
+        clientType: "Client Type",
+        fullName: "Full Name",
+        phone: "Phone Number",
+        eventDate: "Event Date",
+        location: "Location",
+        notes: "Additional Notes",
+        sendWhatsapp: "Send via WhatsApp",
+        memberRegTitle: "New Membership Application",
+        password: "Password",
+        position: "Role / Position",
+        submitMember: "Submit Application",
+        digitalCardTitle: "Member Digital ID Card",
+        digitalCardDesc: "Enter your registered phone number to view your digital membership card.",
+        showCard: "Show Card",
+        defaultAbout: "Association Amal Culturelle Qarqabou Titaouine Lekhras preserves and promotes cultural heritage and artistic performances.",
+        adminLoginTitle: "Admin Login",
+        loginBtn: "Login",
+        adminPanelTitle: "Association Admin Dashboard",
+        logoutBtn: "Logout",
+        addPostTitle: "Publish News or Event",
+        postTitle: "Title",
+        postCategory: "Category",
+        postContent: "Content",
+        publishBtn: "Publish Now",
+        settingsTitle: "Association Settings",
+        assocNameLabel: "Association Name",
+        logoUrlLabel: "Logo URL",
+        aboutLabel: "About Text",
+        saveSettingsBtn: "Save Settings",
+        membersListTitle: "Members & Applications",
+        emptyPosts: "No posts published yet."
       }
-      return 'h_' + Math.abs(hash).toString(16) + '_' + pw.length;
+    };
+
+    const LANG_ORDER = ["ar", "fr", "en"];
+    let currentLang = "ar";
+    let isAdminLoggedIn = false;
+
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      dot.className = "dot" + (state === "ok" ? " ok" : state === "err" ? " err" : "");
+      if (text) label.textContent = text;
     }
 
-    function createCleanDefaultState() {
-      const today = new Date().toISOString().slice(0, 10);
-      return {
-        settings: {
-          associationName: 'جمعية الأمل الثقافية قرقابو تيطاوين لخراص',
-          associationSubtitle: 'تيطاوين لخراص انزجمير',
-          logoUrl: DEFAULT_LOGO_PATH,
-          aboutText: 'الفضاء الرقمي الرسمي لجمعية الأمل الثقافية قرقابو تيطاوين لخراص، يعنى بتنظيم شؤون المنخرطين، توثيق الأنشطة الثقافية والتراثية، وإصدار بطاقات العضوية الرقمية المزودة برمز التحقق QR.',
-          phone: '0600000000',
-          email: 'contact@amal-qarqabou.org',
-          address: 'تيطاوين لخراص، انزجمير',
-          modPermissions: {
-            manageContent: true,
-            manageTickets: true,
-            viewMembers: true
-          }
-        },
-        currentUserId: null,
-        members: [
-          {
-            id: 'u-super-admin',
-            firstName: 'المدير',
-            lastName: 'العام',
-            phone: '0600000000',
-            passwordHash: hashPasswordSimple('admin123'),
-            role: 'admin',
-            status: 'active',
-            position: 'رئيس الجمعية (المدير العام)',
-            membershipNumber: 'AMAL-2026-001',
-            joinedDate: today,
-            createdAt: new Date().toISOString(),
-            avatarUrl: '',
-            email: '',
-            qrToken: 'QR-AMAL-001-ADMIN'
-          }
-        ],
-        posts: [],
-        tickets: [],
-        notifications: []
-      };
-    }
+    function applyTranslations() {
+      const dict = I18N[currentLang] || I18N.ar;
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
 
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const fresh = createCleanDefaultState();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-          return fresh;
-        }
-        const parsed = JSON.parse(raw);
-        const base = createCleanDefaultState();
-        return {
-          ...base,
-          ...parsed,
-          settings: {
-            ...base.settings,
-            ...(parsed.settings || {}),
-            modPermissions: {
-              ...base.settings.modPermissions,
-              ...((parsed.settings && parsed.settings.modPermissions) || {})
-            }
-          }
-        };
-      } catch (err) {
-        console.error('Error loading localStorage:', err);
-        return createCleanDefaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error('Error saving localStorage:', err);
-        showToast('تعذر حفظ البيانات في المتصفح (قد تكون المساحة ممتلئة).', 'error');
-      }
-    }
-
-    function factoryResetPlatform() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = createCleanDefaultState();
-      saveState();
-      syncHeaderAndSession();
-      showToast('تمت إعادة ضبط المنصة كجديدة بنجاح! يمكنك الدخول بحساب المدير الافتراضي.', 'success');
-      navigateTo('public');
-    }
-
-    function getCurrentUser() {
-      if (!state.currentUserId) return null;
-      return state.members.find((m) => m.id === state.currentUserId) || null;
-    }
-
-    // =========================================================================
-    // 3. TOAST & UI HELPERS
-    // =========================================================================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const colors = {
-        success: 'bg-emerald-900 text-white border-emerald-500',
-        error: 'bg-brand-800 text-white border-amber-400',
-        info: 'bg-stone-800 text-amber-50 border-amber-500/40'
-      };
-      el.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all`;
-      el.innerHTML = `<span>${escapeHTML(message)}</span><button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-extrabold">✕</button>`;
-      container.appendChild(el);
-      setTimeout(() => {
-        if (el.parentElement) el.remove();
-      }, 4200);
-    }
-
-    function escapeHTML(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function getRoleLabel(role) {
-      if (role === 'admin') return 'المدير العام';
-      if (role === 'moderator') return 'مشرف';
-      return 'عضو';
-    }
-
-    function getStatusBadgeHTML(status) {
-      if (status === 'active') {
-        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">نشط</span>';
-      }
-      if (status === 'pending') {
-        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">قيد المراجعة</span>';
-      }
-      return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">معطل</span>';
-    }
-
-    function getTicketStatusBadgeHTML(status) {
-      const map = {
-        'جديد': 'bg-blue-100 text-blue-800',
-        'قيد المعالجة': 'bg-amber-100 text-amber-800',
-        'تمت الإجابة': 'bg-emerald-100 text-emerald-800',
-        'مغلق': 'bg-stone-200 text-stone-700'
-      };
-      return `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${map[status] || 'bg-stone-100 text-stone-700'}">${escapeHTML(status)}</span>`;
-    }
-
-    // =========================================================================
-    // 4. NAVIGATION & SESSION SYNC
-    // =========================================================================
-    function syncHeaderAndSession() {
-      const s = state.settings;
-      const logoSrc = s.logoUrl || DEFAULT_LOGO_PATH;
-
-      document.title = s.associationName || 'جمعية الأمل الثقافية قرقابو تيطاوين لخراص';
-      document.getElementById('header-assoc-name').textContent = s.associationName;
-      document.getElementById('header-assoc-subtitle').textContent = s.associationSubtitle || 'تيطاوين لخراص انزجمير';
-      document.getElementById('hero-assoc-title').textContent = s.associationName;
-      document.getElementById('hero-about-text').textContent = s.aboutText;
-      document.getElementById('footer-about-preview').textContent = s.aboutText;
-      document.getElementById('footer-contact-phone').textContent = `الهاتف: ${s.phone || '—'}`;
-      document.getElementById('footer-contact-email').textContent = `البريد: ${s.email || '—'}`;
-      document.getElementById('footer-contact-address').textContent = `العنوان: ${s.address || '—'}`;
-
-      applyLogoToElement(document.getElementById('header-logo'), logoSrc);
-      applyLogoToElement(document.getElementById('hero-logo'), logoSrc);
-      applyLogoToElement(document.getElementById('verify-logo'), logoSrc);
-      applyLogoToElement(document.getElementById('card-assoc-logo'), logoSrc);
-
-      const user = getCurrentUser();
-      const authBtn = document.getElementById('nav-auth-btn');
-      const memberBtn = document.getElementById('nav-member-btn');
-      const adminBtn = document.getElementById('nav-admin-btn');
-      const logoutBtn = document.getElementById('nav-logout-btn');
-      const sessionBar = document.getElementById('session-bar');
-
-      if (user) {
-        authBtn.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        sessionBar.classList.remove('hidden');
-        document.getElementById('session-user-info').textContent = `مرحباً، ${user.firstName} ${user.lastName} — الصفة: ${user.position}`;
-        document.getElementById('session-role-badge').textContent = `الدور: ${getRoleLabel(user.role)}`;
-
-        memberBtn.classList.remove('hidden');
-
-        if (user.role === 'admin' || user.role === 'moderator') {
-          adminBtn.classList.remove('hidden');
-        } else {
-          adminBtn.classList.add('hidden');
-        }
-      } else {
-        authBtn.classList.remove('hidden');
-        memberBtn.classList.add('hidden');
-        adminBtn.classList.add('hidden');
-        logoutBtn.classList.add('hidden');
-        sessionBar.classList.add('hidden');
-      }
-    }
-
-    function navigateTo(viewName) {
-      const user = getCurrentUser();
-
-      if (viewName === 'member' && !user) {
-        showToast('يرجى تسجيل الدخول أولاً للوصول إلى الفضاء الشخصي.', 'info');
-        viewName = 'auth';
-      }
-
-      if (viewName === 'admin') {
-        if (!user) {
-          showToast('يرجى تسجيل الدخول بحساب الإدارة أو المشرف.', 'info');
-          viewName = 'auth';
-        } else if (user.role !== 'admin' && user.role !== 'moderator') {
-          showToast('ليس لديك صلاحية الوصول إلى لوحة تحكم الإدارة.', 'error');
-          viewName = 'member';
-        }
-      }
-
-      document.querySelectorAll('.app-view').forEach((v) => v.classList.add('hidden'));
-      const targetView = document.getElementById(`view-${viewName}`);
-      if (targetView) targetView.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        const isCurrent = btn.dataset.nav === viewName;
-        if (btn.dataset.nav === 'admin') {
-          btn.className = isCurrent
-            ? 'nav-btn px-3 py-2 rounded-lg font-extrabold transition bg-amber-400 text-stone-950 shadow-xs'
-            : 'nav-btn hidden px-3 py-2 rounded-lg font-bold transition bg-emerald-600 text-white hover:bg-emerald-500';
-          if (user && (user.role === 'admin' || user.role === 'moderator')) {
-            btn.classList.remove('hidden');
-          }
-          return;
-        }
-        btn.className = isCurrent
-          ? 'nav-btn px-3 py-2 rounded-lg font-bold transition bg-amber-400 text-stone-950 shadow-xs'
-          : 'nav-btn px-3 py-2 rounded-lg font-semibold transition hover:bg-brand-800 text-amber-50';
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
       });
-
-      if (viewName === 'public') renderPublicPortal();
-      if (viewName === 'verify') renderVerifyPage();
-      if (viewName === 'member') renderMemberPortal();
-      if (viewName === 'admin') renderAdminDashboard();
     }
 
-    function logoutUser() {
-      state.currentUserId = null;
-      saveState();
-      syncHeaderAndSession();
-      showToast('تم تسجيل الخروج بنجاح.', 'info');
-      navigateTo('public');
+    function cycleLang() {
+      const idx = LANG_ORDER.indexOf(currentLang);
+      currentLang = LANG_ORDER[(idx + 1) % LANG_ORDER.length];
+      applyTranslations();
     }
 
-    // =========================================================================
-    // 5. PUBLIC PORTAL & QR VERIFICATION
-    // =========================================================================
-    let currentPostFilter = 'all';
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("amal_theme", next);
+    }
 
-    function filterPublicPosts(category) {
-      currentPostFilter = category;
-      document.querySelectorAll('.post-filter-btn').forEach((btn) => {
-        if (btn.dataset.filter === category) {
-          btn.className = 'post-filter-btn px-3 py-1.5 rounded-lg font-bold bg-brand-800 text-white';
-        } else {
-          btn.className = 'post-filter-btn px-3 py-1.5 rounded-lg font-semibold text-stone-600 hover:bg-stone-100';
-        }
+    function showSection(name) {
+      ["home", "posts", "booking", "membership", "about"].forEach((sec) => {
+        const el = document.getElementById("sec-" + sec);
+        if (el) el.style.display = sec === name ? "block" : "none";
       });
-      renderPublicPosts();
+      document.querySelectorAll("nav .nav-btn").forEach((btn, i) => {
+        const keys = ["home", "posts", "booking", "membership", "about"];
+        btn.classList.toggle("active", keys[i] === name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderPublicPortal() {
-      const activeCount = state.members.filter((m) => m.status === 'active').length;
-      const eventsCount = state.posts.filter((p) => p.category === 'event').length;
-
-      document.getElementById('pub-stat-active').textContent = activeCount;
-      document.getElementById('pub-stat-posts').textContent = state.posts.length;
-      document.getElementById('pub-stat-events').textContent = eventsCount;
-
-      renderPublicPosts();
+    function showAlert(id, type, message) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.className = "alert show " + type;
+      box.textContent = message;
     }
 
-    function renderPublicPosts() {
-      const grid = document.getElementById('public-posts-grid');
-      const items = currentPostFilter === 'all'
-        ? state.posts
-        : state.posts.filter((p) => p.category === currentPostFilter);
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      const catLabels = {
-        news: { text: 'خبر', cls: 'bg-brand-100 text-brand-900' },
-        event: { text: 'فعالية', cls: 'bg-emerald-100 text-emerald-800' },
-        announcement: { text: 'إعلان', cls: 'bg-amber-100 text-amber-900' }
-      };
+    async function loadSettingsFromCloud() {
+      try {
+        const { data, error } = await supabaseClient
+          .from("site_settings")
+          .select("*")
+          .eq("id", 1)
+          .maybeSingle();
+
+        if (error) throw error;
+        if (data) {
+          if (data.association_name) {
+            document.getElementById("headerName").textContent = data.association_name;
+            document.getElementById("heroTitle").textContent = data.association_name;
+            document.getElementById("footerName").textContent = data.association_name;
+            document.getElementById("setAssocName").value = data.association_name;
+          }
+          if (data.about_text) {
+            document.getElementById("aboutTextContent").textContent = data.about_text;
+            document.getElementById("setAboutText").value = data.about_text;
+          }
+          if (data.logo_url) {
+            document.getElementById("headerLogo").innerHTML = `<img src="${escapeHtml(data.logo_url)}" alt="Logo" />`;
+            document.getElementById("setLogoUrl").value = data.logo_url;
+          }
+        }
+        setSyncStatus("ok", I18N[currentLang].syncOk);
+      } catch (err) {
+        setSyncStatus("err", I18N[currentLang].syncErr);
+      }
+    }
+
+    function renderPosts(list, containerId, limit) {
+      const container = document.getElementById(containerId);
+      const dict = I18N[currentLang] || I18N.ar;
+      const items = typeof limit === "number" ? list.slice(0, limit) : list;
 
       if (!items.length) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-8 text-center text-stone-500 border border-stone-200">
-            لا توجد أخبار أو فعاليات منشورة حالياً. يمكن للإدارة إضافتها من لوحة التحكم.
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state">${dict.emptyPosts}</div>`;
         return;
       }
 
-      grid.innerHTML = items.map((p) => {
-        const badge = catLabels[p.category] || catLabels.news;
-        return `
-          <article class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden flex flex-col justify-between">
-            <div>
-              ${p.mediaUrl ? `<img src="${escapeHTML(p.mediaUrl)}" alt="${escapeHTML(p.title)}" class="w-full h-44 object-cover bg-stone-100" />` : ''}
-              <div class="p-5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="px-2.5 py-1 rounded-full font-bold ${badge.cls}">${badge.text}</span>
-                  <span class="text-stone-400 font-mono">${escapeHTML(p.createdAt)}</span>
-                </div>
-                <h4 class="text-base sm:text-lg font-extrabold text-stone-900 leading-snug">${escapeHTML(p.title)}</h4>
-                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed whitespace-pre-line">${escapeHTML(p.content)}</p>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+      container.innerHTML = items.map((post) => `
+        <article class="card">
+          <span class="post-tag">${escapeHtml(post.category || "news")}</span>
+          <h3 class="post-title">${escapeHtml(post.title)}</h3>
+          <p class="post-body">${escapeHtml(post.content)}</p>
+          <div class="post-date">${new Date(post.created_at).toLocaleDateString("ar-DZ")}</div>
+        </article>
+      `).join("");
     }
 
-    function renderVerifyPage() {
-      const params = new URLSearchParams(window.location.search);
-      const qVerify = params.get('verify');
-      const input = document.getElementById('verify-input');
-      if (qVerify && !input.value) {
-        input.value = qVerify;
-        verifyMemberByCode(qVerify);
+    async function loadPostsFromCloud() {
+      try {
+        const { data, error } = await supabaseClient
+          .from("posts")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        const posts = data || [];
+        document.getElementById("statPosts").textContent = posts.length;
+        renderPosts(posts, "homePostsContainer", 3);
+        renderPosts(posts, "allPostsContainer");
+        setSyncStatus("ok", I18N[currentLang].syncOk);
+      } catch (err) {
+        setSyncStatus("err", I18N[currentLang].syncErr);
       }
     }
 
-    function handleVerifySubmit(e) {
+    async function loadMembersCountAndAdmin() {
+      try {
+        const { data, error } = await supabaseClient
+          .from("members")
+          .select("id, full_name, phone, position, status, membership_number, created_at")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        const members = data || [];
+        document.getElementById("statMembers").textContent = members.length;
+
+        if (isAdminLoggedIn) {
+          const tbody = document.getElementById("adminMembersBody");
+          tbody.innerHTML = members.map((m) => `
+            <tr>
+              <td>${escapeHtml(m.full_name)}</td>
+              <td>${escapeHtml(m.phone)}</td>
+              <td>${escapeHtml(m.position || "عضو")}</td>
+              <td>${escapeHtml(m.status || "pending")}</td>
+              <td>
+                <button class="chip-btn" onclick="updateMemberStatus('${m.id}', 'active')">تفعيل</button>
+              </td>
+            </tr>
+          `).join("");
+        }
+      } catch (_) {}
+    }
+
+    async function updateMemberStatus(id, status) {
+      const code = "AML-" + String(Math.floor(1000 + Math.random() * 9000));
+      await supabaseClient
+        .from("members")
+        .update({ status, membership_number: code })
+        .eq("id", id);
+      loadMembersCountAndAdmin();
+    }
+
+    async function submitMembership(e) {
       e.preventDefault();
-      const val = document.getElementById('verify-input').value.trim();
-      verifyMemberByCode(val);
-    }
+      const full_name = document.getElementById("memName").value.trim();
+      const phone = document.getElementById("memPhone").value.trim();
+      const password_hash = btoa(document.getElementById("memPass").value);
+      const position = document.getElementById("memPosition").value.trim() || "عضو";
 
-    function verifyMemberByCode(code) {
-      const box = document.getElementById('verify-result-box');
-      const normalized = code.trim().toLowerCase();
-      const member = state.members.find(
-        (m) =>
-          (m.qrToken && m.qrToken.toLowerCase() === normalized) ||
-          (m.membershipNumber && m.membershipNumber.toLowerCase() === normalized)
-      );
+      const { error } = await supabaseClient
+        .from("members")
+        .insert([{ full_name, phone, password_hash, position, status: "pending", role: "member" }]);
 
-      if (!member) {
-        box.innerHTML = `
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-bold">
-            لم يتم العثور على بطاقة عضوية مطابقة للرمز المدخل.
-          </div>
-        `;
+      if (error) {
+        showAlert("memberAlert", "err", "تعذر تسجيل الطلب: " + error.message);
         return;
       }
 
-      const isActive = member.status === 'active';
+      e.target.reset();
+      showAlert("memberAlert", "ok", "تم إرسال طلب العضوية وحفظه في قاعدة البيانات بنجاح.");
+      loadMembersCountAndAdmin();
+    }
+
+    async function lookupMemberCard() {
+      const phone = document.getElementById("lookupPhone").value.trim();
+      const box = document.getElementById("memberCardResult");
+      if (!phone) return;
+
+      const { data, error } = await supabaseClient
+        .from("members")
+        .select("*")
+        .eq("phone", phone)
+        .maybeSingle();
+
+      if (error || !data) {
+        box.innerHTML = `<div class="alert show err">لم يتم العثور على عضو بهذا الرقم.</div>`;
+        return;
+      }
+
       box.innerHTML = `
-        <div class="p-5 rounded-2xl border ${isActive ? 'bg-emerald-50/80 border-emerald-200' : 'bg-amber-50/80 border-amber-200'} space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold ${isActive ? 'text-emerald-800' : 'text-amber-800'}">
-              ${isActive ? '✓ عضوية موثقة وسارية لدى جمعية الأمل الثقافية قرقابو تيطاوين لخراص' : '⚠ العضوية غير مفعّلة حالياً'}
-            </span>
-            ${getStatusBadgeHTML(member.status)}
-          </div>
-          <div class="grid sm:grid-cols-2 gap-3 text-sm pt-1">
-            <div><span class="text-stone-500 text-xs block">الاسم الكامل</span><strong class="text-stone-900">${escapeHTML(member.firstName)} ${escapeHTML(member.lastName)}</strong></div>
-            <div><span class="text-stone-500 text-xs block">الصفة داخل الجمعية</span><strong class="text-brand-800">${escapeHTML(member.position)}</strong></div>
-            <div><span class="text-stone-500 text-xs block">رقم العضوية</span><strong class="font-mono text-stone-900">${escapeHTML(member.membershipNumber || 'غير مخصص بعد')}</strong></div>
-            <div><span class="text-stone-500 text-xs block">تاريخ الانضمام</span><strong class="font-mono text-stone-900">${escapeHTML(member.joinedDate || '—')}</strong></div>
+        <div class="id-card">
+          <div class="id-avatar">${escapeHtml(data.full_name.slice(0, 1))}</div>
+          <div>
+            <div style="font-weight:800; font-size:1.05rem;">${escapeHtml(data.full_name)}</div>
+            <div style="font-size:0.85rem; opacity:0.92;">${escapeHtml(data.position || "عضو")} • ${escapeHtml(data.status)}</div>
+            <div style="font-size:0.82rem; margin-top:4px;">رقم البطاقة: ${escapeHtml(data.membership_number || "قيد الإصدار")}</div>
+            <div style="font-size:0.8rem;">الهاتف: ${escapeHtml(data.phone)}</div>
           </div>
         </div>
       `;
     }
 
-    // =========================================================================
-    // 6. REGISTRATION, LOGIN & PASSWORD RECOVERY
-    // =========================================================================
-    function switchAuthTab(tab) {
-      document.querySelectorAll('.auth-tab').forEach((b) => {
-        b.className = 'auth-tab py-2 rounded-lg text-stone-600';
-      });
-      document.getElementById(`auth-tab-${tab}`).className = 'auth-tab py-2 rounded-lg bg-white text-brand-900 shadow-xs';
-
-      document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
-      document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
-      document.getElementById('form-recover').classList.toggle('hidden', tab !== 'recover');
-      document.getElementById('auth-alert').classList.add('hidden');
-    }
-
-    function showAuthAlert(msg, type = 'success') {
-      const box = document.getElementById('auth-alert');
-      box.classList.remove('hidden');
-      box.className = type === 'error'
-        ? 'p-4 rounded-xl text-sm font-bold bg-rose-50 border border-rose-200 text-rose-900'
-        : 'p-4 rounded-xl text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-900';
-      box.textContent = msg;
-    }
-
-    function handleRegister(e) {
+    function submitBooking(e) {
       e.preventDefault();
-      const firstName = document.getElementById('reg-first-name').value.trim();
-      const lastName = document.getElementById('reg-last-name').value.trim();
-      const phone = document.getElementById('reg-phone').value.trim();
-      const password = document.getElementById('reg-password').value;
+      const clientType = document.getElementById("bookClientType").value;
+      const name = document.getElementById("bookName").value.trim();
+      const phone = document.getElementById("bookPhone").value.trim();
+      const date = document.getElementById("bookDate").value;
+      const location = document.getElementById("bookLocation").value.trim();
+      const notes = document.getElementById("bookNotes").value.trim();
 
-      if (!firstName || !lastName || !phone || password.length < 6) {
-        showAuthAlert('يرجى تعبئة جميع الحقول بشكل صحيح وبكلمة مرور لا تقل عن 6 أحرف.', 'error');
-        return;
-      }
-
-      const exists = state.members.some((m) => m.phone === phone);
-      if (exists) {
-        showAuthAlert('رقم الهاتف مسجل مسبقاً في المنصة. لا يمكن تكرار التسجيل بنفس الرقم.', 'error');
-        return;
-      }
-
-      const id = 'u-' + Date.now();
-      const newMember = {
-        id,
-        firstName,
-        lastName,
-        phone,
-        passwordHash: hashPasswordSimple(password),
-        role: 'member',
-        status: 'pending',
-        position: 'عضو (قيد المراجعة)',
-        membershipNumber: null,
-        joinedDate: null,
-        createdAt: new Date().toISOString(),
-        avatarUrl: '',
-        email: '',
-        qrToken: 'QR-AMAL-' + Date.now().toString(36).toUpperCase()
-      };
-
-      state.members.unshift(newMember);
-      saveState();
-
-      e.target.reset();
-      showAuthAlert('تم إرسال طلب التسجيل بنجاح! حسابك الآن (قيد المراجعة) ولن يتم تفعيله إلا بعد موافقة الإدارة.', 'success');
-      showToast('تم إرسال طلب التسجيل للمراجعة.', 'success');
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const phone = document.getElementById('login-phone').value.trim();
-      const password = document.getElementById('login-password').value;
-      const pwHash = hashPasswordSimple(password);
-
-      const user = state.members.find((m) => m.phone === phone);
-      if (!user || user.passwordHash !== pwHash) {
-        showAuthAlert('رقم الهاتف أو كلمة المرور غير صحيحة.', 'error');
-        return;
-      }
-
-      if (user.status === 'pending') {
-        showAuthAlert('حسابك لا يزال (قيد المراجعة) ولم تتم الموافقة عليه من الإدارة بعد.', 'error');
-        return;
-      }
-
-      if (user.status === 'suspended') {
-        showAuthAlert('تم تعطيل حسابك من طرف الإدارة. يرجى التواصل مع إدارة الجمعية.', 'error');
-        return;
-      }
-
-      state.currentUserId = user.id;
-      saveState();
-      syncHeaderAndSession();
-      showToast(`أهلاً بك ${user.firstName} ${user.lastName}!`, 'success');
-
-      if (user.role === 'admin' || user.role === 'moderator') {
-        navigateTo('admin');
-      } else {
-        navigateTo('member');
-      }
-    }
-
-    function handleRecoverPassword(e) {
-      e.preventDefault();
-      const phone = document.getElementById('recover-phone').value.trim();
-      const newPassword = document.getElementById('recover-new-password').value;
-
-      const idx = state.members.findIndex((m) => m.phone === phone);
-      if (idx === -1) {
-        showAuthAlert('لا يوجد حساب مسجل بهذا الرقم.', 'error');
-        return;
-      }
-
-      state.members[idx].passwordHash = hashPasswordSimple(newPassword);
-      saveState();
-      e.target.reset();
-      showAuthAlert('تم تحديث كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.', 'success');
-    }
-
-    // =========================================================================
-    // 7. MEMBER PERSONAL SPACE, DIGITAL CARD & TICKETS
-    // =========================================================================
-    function switchMemberTab(tab) {
-      document.querySelectorAll('.member-tab').forEach((el) => el.classList.add('hidden'));
-      document.getElementById(`mtab-${tab}`).classList.remove('hidden');
-
-      document.querySelectorAll('.mtab-btn').forEach((btn) => {
-        if (btn.dataset.mtab === tab) {
-          btn.className = 'mtab-btn px-4 py-2 rounded-xl font-bold bg-brand-800 text-white';
-        } else {
-          btn.className = 'mtab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100';
-        }
-      });
-
-      if (tab === 'card') renderDigitalCard();
-      if (tab === 'profile') renderMemberProfile();
-      if (tab === 'tickets') renderMemberTickets();
-      if (tab === 'notifications') renderMemberNotifications();
-    }
-
-    function renderMemberPortal() {
-      switchMemberTab('card');
-    }
-
-    function renderDigitalCard() {
-      const user = getCurrentUser();
-      if (!user) return;
-
-      const s = state.settings;
-      document.getElementById('card-assoc-name').textContent = s.associationName;
-      applyLogoToElement(document.getElementById('card-assoc-logo'), s.logoUrl || DEFAULT_LOGO_PATH);
-
-      const avatarImg = document.getElementById('card-member-avatar');
-      const avatarFb = document.getElementById('card-member-avatar-fallback');
-      if (user.avatarUrl) {
-        avatarImg.src = user.avatarUrl;
-        avatarImg.classList.remove('hidden');
-        avatarFb.classList.add('hidden');
-      } else {
-        avatarImg.classList.add('hidden');
-        avatarFb.classList.remove('hidden');
-        avatarFb.textContent = (user.firstName || 'ع').charAt(0);
-      }
-
-      document.getElementById('card-full-name').textContent = `${user.firstName} ${user.lastName}`;
-      document.getElementById('card-position').textContent = user.position;
-      document.getElementById('card-member-number').textContent = user.membershipNumber || 'غير محدد';
-      document.getElementById('card-joined-date').textContent = user.joinedDate || '—';
-      document.getElementById('card-status-badge').textContent = user.status === 'active' ? 'عضوية نشطة' : 'غير نشط';
-      document.getElementById('card-qr-code-text').textContent = user.qrToken;
-
-      const qrContainer = document.getElementById('card-qr-container');
-      qrContainer.innerHTML = '';
-      const verifyUrl = `${window.location.origin}${window.location.pathname}?verify=${encodeURIComponent(user.qrToken)}`;
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrContainer, {
-          text: verifyUrl,
-          width: 92,
-          height: 92,
-          colorDark: '#651313',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      } else {
-        qrContainer.innerHTML = `<span class="text-[10px] font-mono break-all">${escapeHTML(user.qrToken)}</span>`;
-      }
-    }
-
-    async function downloadCardAsPNG() {
-      const cardEl = document.getElementById('printable-card-area');
-      const user = getCurrentUser();
-      if (!cardEl || !user || typeof html2canvas === 'undefined') {
-        showToast('تعذر تصدير الصورة حالياً، يمكنك استخدام زر الطباعة / PDF.', 'error');
-        return;
-      }
-      try {
-        showToast('جاري تجهيز بطاقة العضوية بصيغة PNG...', 'info');
-        const canvas = await html2canvas(cardEl, { scale: 2, useCORS: true, backgroundColor: null });
-        const link = document.createElement('a');
-        link.download = `بطاقة-عضوية-${user.membershipNumber || user.id}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast('تم تنزيل بطاقة العضوية بصيغة PNG بنجاح!', 'success');
-      } catch (err) {
-        console.error(err);
-        showToast('حدث خطأ أثناء تصدير الصورة.', 'error');
-      }
-    }
-
-    function renderMemberProfile() {
-      const user = getCurrentUser();
-      if (!user) return;
-      document.getElementById('prof-readonly-phone').textContent = user.phone;
-      document.getElementById('prof-readonly-position').textContent = user.position;
-      document.getElementById('prof-readonly-number').textContent = user.membershipNumber || '—';
-      document.getElementById('prof-readonly-joined').textContent = user.joinedDate || '—';
-
-      document.getElementById('prof-first-name').value = user.firstName || '';
-      document.getElementById('prof-last-name').value = user.lastName || '';
-      document.getElementById('prof-avatar-url').value = user.avatarUrl || '';
-      document.getElementById('prof-email').value = user.email || '';
-      document.getElementById('prof-new-password').value = '';
-    }
-
-    function handleAvatarUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (file.size > 1200000) {
-        showToast('حجم الصورة كبير جداً. يرجى اختيار صورة أقل من 1.2 ميغابايت.', 'error');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById('prof-avatar-url').value = reader.result;
-        showToast('تم تحميل الصورة، اضغط حفظ التعديلات لتثبيتها.', 'info');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleMemberProfileUpdate(e) {
-      e.preventDefault();
-      const user = getCurrentUser();
-      if (!user) return;
-
-      const idx = state.members.findIndex((m) => m.id === user.id);
-      if (idx === -1) return;
-
-      const firstName = document.getElementById('prof-first-name').value.trim();
-      const lastName = document.getElementById('prof-last-name').value.trim();
-      const avatarUrl = document.getElementById('prof-avatar-url').value.trim();
-      const email = document.getElementById('prof-email').value.trim();
-      const newPassword = document.getElementById('prof-new-password').value;
-
-      if (!firstName || !lastName) {
-        showToast('يرجى إدخال الاسم واللقب.', 'error');
-        return;
-      }
-
-      // Note: role, status, position, membershipNumber, and phone remain strictly locked
-      state.members[idx].firstName = firstName;
-      state.members[idx].lastName = lastName;
-      state.members[idx].avatarUrl = avatarUrl;
-      state.members[idx].email = email;
-      if (newPassword) {
-        if (newPassword.length < 6) {
-          showToast('كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل.', 'error');
-          return;
-        }
-        state.members[idx].passwordHash = hashPasswordSimple(newPassword);
-      }
-
-      saveState();
-      syncHeaderAndSession();
-      renderDigitalCard();
-      showToast('تم حفظ بياناتك الشخصية بنجاح.', 'success');
-    }
-
-    function handleCreateTicket(e) {
-      e.preventDefault();
-      const user = getCurrentUser();
-      if (!user) return;
-
-      const type = document.getElementById('ticket-type').value;
-      const subject = document.getElementById('ticket-subject').value.trim();
-      const details = document.getElementById('ticket-details').value.trim();
-      const today = new Date().toISOString().slice(0, 10);
-
-      const ticket = {
-        id: 'TKT-' + Math.floor(1000 + Math.random() * 9000),
-        memberId: user.id,
-        memberName: `${user.firstName} ${user.lastName}`,
-        type,
-        subject,
-        details,
-        status: 'جديد',
-        adminReply: '',
-        createdAt: today,
-        updatedAt: today
-      };
-
-      state.tickets.unshift(ticket);
-      saveState();
-      e.target.reset();
-      renderMemberTickets();
-      showToast('تم إرسال رسالتك إلى الإدارة بنجاح.', 'success');
-    }
-
-    function renderMemberTickets() {
-      const user = getCurrentUser();
-      if (!user) return;
-      const list = document.getElementById('member-tickets-list');
-      const mine = state.tickets.filter((t) => t.memberId === user.id);
-
-      if (!mine.length) {
-        list.innerHTML = '<p class="text-sm text-stone-500">لا توجد رسائل مرسلة بعد.</p>';
-        return;
-      }
-
-      list.innerHTML = mine.map((t) => `
-        <div class="border border-stone-200 rounded-xl p-4 space-y-2 bg-stone-50/60">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-stone-600">${escapeHTML(t.type)} • <span class="font-mono">${escapeHTML(t.id)}</span> • ${escapeHTML(t.createdAt)}</span>
-            ${getTicketStatusBadgeHTML(t.status)}
-          </div>
-          <h4 class="font-extrabold text-stone-900 text-sm">${escapeHTML(t.subject)}</h4>
-          <p class="text-xs text-stone-600 whitespace-pre-line">${escapeHTML(t.details)}</p>
-          ${t.adminReply ? `
-            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-950">
-              <strong class="block mb-1">رد الإدارة:</strong>
-              <span class="whitespace-pre-line">${escapeHTML(t.adminReply)}</span>
-            </div>
-          ` : '<p class="text-[11px] text-stone-400">بانتظار رد الإدارة...</p>'}
-        </div>
-      `).join('');
-    }
-
-    function renderMemberNotifications() {
-      const user = getCurrentUser();
-      if (!user) return;
-      const box = document.getElementById('member-notifications-list');
-      const relevant = state.notifications.filter(
-        (n) => n.targetUserId === user.id || n.targetUserId === 'ALL_ACTIVE'
+      const text = encodeURIComponent(
+        `طلب حجز فرقة - جمعية الأمل الثقافية قرقابو تيطاوين لخراص\n` +
+        `نوع الجهة: ${clientType}\n` +
+        `الاسم: ${name}\n` +
+        `الهاتف: ${phone}\n` +
+        `التاريخ: ${date}\n` +
+        `المكان: ${location}\n` +
+        (notes ? `ملاحظات: ${notes}` : "")
       );
 
-      if (!relevant.length) {
-        box.innerHTML = '<p class="text-sm text-stone-500">لا توجد إشعارات أو تنبيهات حالياً.</p>';
+      window.open(`https://wa.me/${WHATSAPP_NUMBERS[0]}?text=${text}`, "_blank", "noopener");
+      showAlert("bookingAlert", "ok", "تم تجهيز رسالة الحجز لواتساب (0673788284 / 0696061765).");
+    }
+
+    function toggleAdminLoginBox() {
+      if (isAdminLoggedIn) {
+        const panel = document.getElementById("adminPanel");
+        panel.style.display = panel.style.display === "none" ? "block" : "none";
         return;
       }
-
-      box.innerHTML = relevant.map((n) => `
-        <div class="p-4 rounded-xl border border-stone-200 bg-stone-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h4 class="font-bold text-sm text-stone-900">${escapeHTML(n.title)}</h4>
-            <p class="text-xs text-stone-600 mt-0.5">${escapeHTML(n.body)}</p>
-          </div>
-          <span class="text-xs font-mono text-stone-400 shrink-0">${escapeHTML(n.date)}</span>
-        </div>
-      `).join('');
+      const box = document.getElementById("adminLoginBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
     }
 
-    // =========================================================================
-    // 8. ADMIN & MODERATOR DASHBOARD
-    // =========================================================================
-    function switchAdminTab(tab) {
-      const user = getCurrentUser();
-      const perms = state.settings.modPermissions;
-
-      if (user && user.role === 'moderator') {
-        if (tab === 'members' && !perms.viewMembers) {
-          showToast('صلاحية الاطلاع على الأعضاء غير مفعلة للمشرفين.', 'error');
-          return;
-        }
-        if (tab === 'tickets' && !perms.manageTickets) {
-          showToast('صلاحية إدارة الرسائل غير مفعلة للمشرفين.', 'error');
-          return;
-        }
-        if (tab === 'content' && !perms.manageContent) {
-          showToast('صلاحية إدارة المحتوى غير مفعلة للمشرفين.', 'error');
-          return;
-        }
-        if (tab === 'settings') {
-          showToast('إعدادات الجمعية والنسخ الاحتياطي مخصصة للمدير العام فقط.', 'error');
-          return;
-        }
-      }
-
-      document.querySelectorAll('.admin-tab').forEach((el) => el.classList.add('hidden'));
-      document.getElementById(`atab-${tab}`).classList.remove('hidden');
-
-      document.querySelectorAll('.atab-btn').forEach((btn) => {
-        if (btn.dataset.atab === tab) {
-          btn.className = 'atab-btn px-4 py-2 rounded-xl font-bold bg-brand-800 text-white';
-        } else {
-          btn.className = 'atab-btn px-4 py-2 rounded-xl font-semibold text-stone-600 hover:bg-stone-100';
-        }
-      });
-
-      if (tab === 'members') renderAdminMembers();
-      if (tab === 'tickets') renderAdminTickets();
-      if (tab === 'content') renderAdminPosts();
-      if (tab === 'settings') renderAdminSettings();
-    }
-
-    function renderAdminDashboard() {
-      const total = state.members.length;
-      const active = state.members.filter((m) => m.status === 'active').length;
-      const pending = state.members.filter((m) => m.status === 'pending').length;
-      const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
-      const newCount = state.members.filter((m) => new Date(m.createdAt).getTime() >= thirtyDaysAgo).length;
-
-      document.getElementById('adm-stat-total').textContent = total;
-      document.getElementById('adm-stat-active').textContent = active;
-      document.getElementById('adm-stat-pending').textContent = pending;
-      document.getElementById('adm-stat-new').textContent = newCount;
-
-      switchAdminTab('members');
-    }
-
-    function renderAdminMembers() {
-      const user = getCurrentUser();
-      const isAdmin = user && user.role === 'admin';
-      const query = (document.getElementById('admin-member-search').value || '').trim().toLowerCase();
-      const statusFilter = document.getElementById('admin-member-status-filter').value;
-      const tbody = document.getElementById('admin-members-tbody');
-      const emptyNote = document.getElementById('admin-members-empty-note');
-
-      const filtered = state.members.filter((m) => {
-        const matchesQuery =
-          !query ||
-          `${m.firstName} ${m.lastName}`.toLowerCase().includes(query) ||
-          (m.phone && m.phone.toLowerCase().includes(query));
-        const matchesStatus = statusFilter === 'all' || m.status === statusFilter;
-        return matchesQuery && matchesStatus;
-      });
-
-      if (state.members.length === 1 && state.members[0].id === 'u-super-admin') {
-        emptyNote.classList.remove('hidden');
-      } else {
-        emptyNote.classList.add('hidden');
-      }
-
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-stone-500">لا توجد نتائج مطابقة.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((m) => {
-        const positionControl = isAdmin
-          ? `<input type="text" value="${escapeHTML(m.position)}" onchange="adminUpdatePosition('${m.id}', this.value)" class="border border-stone-300 rounded-lg px-2 py-1 text-xs w-40 bg-white" />`
-          : `<span class="font-semibold text-stone-800">${escapeHTML(m.position)}</span>`;
-
-        const roleControl = isAdmin
-          ? `
-            <select onchange="adminUpdateRole('${m.id}', this.value)" class="border border-stone-300 rounded-lg px-2 py-1 text-xs bg-white font-semibold">
-              <option value="member" ${m.role === 'member' ? 'selected' : ''}>عضو</option>
-              <option value="moderator" ${m.role === 'moderator' ? 'selected' : ''}>مشرف</option>
-              <option value="admin" ${m.role === 'admin' ? 'selected' : ''}>مدير</option>
-            </select>
-          `
-          : `<span class="text-xs font-bold text-stone-700">${getRoleLabel(m.role)}</span>`;
-
-        let actionsHTML = '';
-        if (isAdmin) {
-          if (m.status === 'pending') {
-            actionsHTML += `
-              <button onclick="adminApproveMember('${m.id}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-2.5 py-1 rounded-lg">موافقة وتفعيل</button>
-              <button onclick="adminRejectAndDelete('${m.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-lg">رفض وحذف</button>
-            `;
-          } else if (m.status === 'active') {
-            if (m.id !== user.id) {
-              actionsHTML += `
-                <button onclick="adminSetStatus('${m.id}', 'suspended')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-lg">تعطيل</button>
-              `;
-            }
-          } else {
-            actionsHTML += `
-              <button onclick="adminSetStatus('${m.id}', 'active')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-2.5 py-1 rounded-lg">إعادة تفعيل</button>
-            `;
-          }
-
-          if (m.id !== user.id) {
-            actionsHTML += `
-              <button onclick="adminDeleteMember('${m.id}')" class="bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-2.5 py-1 rounded-lg">حذف</button>
-            `;
-          } else if (!actionsHTML) {
-            actionsHTML = '<span class="text-[11px] text-stone-400">الحساب الحالي</span>';
-          }
-        } else {
-          actionsHTML = '<span class="text-[11px] text-stone-400">عرض فقط (صلاحية المدير)</span>';
-        }
-
-        return `
-          <tr>
-            <td class="py-3 px-3 font-bold text-stone-900">${escapeHTML(m.firstName)} ${escapeHTML(m.lastName)}</td>
-            <td class="py-3 px-3 font-mono text-xs">${escapeHTML(m.phone)}</td>
-            <td class="py-3 px-3 font-mono text-xs">${escapeHTML(m.membershipNumber || '—')}</td>
-            <td class="py-3 px-3">${positionControl}</td>
-            <td class="py-3 px-3">${roleControl}</td>
-            <td class="py-3 px-3">${getStatusBadgeHTML(m.status)}</td>
-            <td class="py-3 px-3">
-              <div class="flex flex-wrap gap-1.5">${actionsHTML}</div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function adminApproveMember(memberId) {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') return;
-      const idx = state.members.findIndex((m) => m.id === memberId);
-      if (idx === -1) return;
-
-      const member = state.members[idx];
-      const nextNum = String(state.members.filter((m) => m.membershipNumber).length + 1).padStart(3, '0');
-      member.status = 'active';
-      member.membershipNumber = member.membershipNumber || `AMAL-2026-${nextNum}`;
-      member.joinedDate = member.joinedDate || new Date().toISOString().slice(0, 10);
-      if (member.position.includes('قيد المراجعة') || member.position.includes('بانتظار')) {
-        member.position = 'عضو';
-      }
-
-      state.notifications.unshift({
-        id: 'n-' + Date.now(),
-        targetUserId: member.id,
-        title: 'تمت الموافقة على عضويتك وتفعيل حسابك',
-        body: `رقم عضويتك هو ${member.membershipNumber}. يمكنك الآن الدخول واستخراج بطاقتك الرقمية.`,
-        date: new Date().toISOString().slice(0, 10)
-      });
-
-      saveState();
-      renderAdminDashboard();
-      showToast(`تمت الموافقة على ${member.firstName} ${member.lastName} وتفعيل حسابه.`, 'success');
-    }
-
-    function adminRejectAndDelete(memberId) {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') return;
-      state.members = state.members.filter((m) => m.id !== memberId);
-      saveState();
-      renderAdminDashboard();
-      showToast('تم رفض طلب التسجيل وحذفه.', 'info');
-    }
-
-    function adminSetStatus(memberId, status) {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') return;
-      const idx = state.members.findIndex((m) => m.id === memberId);
-      if (idx === -1) return;
-      state.members[idx].status = status;
-      saveState();
-      renderAdminDashboard();
-      showToast('تم تحديث حالة الحساب.', 'success');
-    }
-
-    function adminUpdatePosition(memberId, newPosition) {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') return;
-      const idx = state.members.findIndex((m) => m.id === memberId);
-      if (idx === -1) return;
-      state.members[idx].position = newPosition.trim() || 'عضو';
-      saveState();
-      syncHeaderAndSession();
-      showToast('تم تحديث صفة العضو.', 'success');
-    }
-
-    function adminUpdateRole(memberId, newRole) {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') return;
-      const idx = state.members.findIndex((m) => m.id === memberId);
-      if (idx === -1) return;
-      state.members[idx].role = newRole;
-      saveState();
-      renderAdminMembers();
-      showToast(`تم تغيير الدور إلى: ${getRoleLabel(newRole)}`, 'success');
-    }
-
-    function adminDeleteMember(memberId) {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin' || user.id === memberId) return;
-      state.members = state.members.filter((m) => m.id !== memberId);
-      saveState();
-      renderAdminDashboard();
-      showToast('تم حذف الحساب نهائياً.', 'info');
-    }
-
-    // --- Admin Tickets Management ---
-    function renderAdminTickets() {
-      const filter = document.getElementById('admin-ticket-filter').value;
-      const list = document.getElementById('admin-tickets-list');
-
-      const items = filter === 'all'
-        ? state.tickets
-        : state.tickets.filter((t) => t.status === filter);
-
-      if (!items.length) {
-        list.innerHTML = '<p class="text-sm text-stone-500">لا توجد رسائل واردة من الأعضاء حالياً.</p>';
-        return;
-      }
-
-      list.innerHTML = items.map((t) => `
-        <div class="border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-3 bg-stone-50/50">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-extrabold text-stone-900 text-sm">${escapeHTML(t.memberName)}</span>
-              <span class="text-xs text-stone-500 mr-2">• ${escapeHTML(t.type)} • <span class="font-mono">${escapeHTML(t.id)}</span> • ${escapeHTML(t.createdAt)}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              ${getTicketStatusBadgeHTML(t.status)}
-              <select onchange="adminUpdateTicketStatus('${t.id}', this.value)" class="border border-stone-300 rounded-lg px-2.5 py-1 text-xs font-bold bg-white">
-                <option value="جديد" ${t.status === 'جديد' ? 'selected' : ''}>جديد</option>
-                <option value="قيد المعالجة" ${t.status === 'قيد المعالجة' ? 'selected' : ''}>قيد المعالجة</option>
-                <option value="تمت الإجابة" ${t.status === 'تمت الإجابة' ? 'selected' : ''}>تمت الإجابة</option>
-                <option value="مغلق" ${t.status === 'مغلق' ? 'selected' : ''}>مغلق</option>
-              </select>
-            </div>
-          </div>
-
-          <h4 class="font-bold text-stone-900">${escapeHTML(t.subject)}</h4>
-          <p class="text-xs sm:text-sm text-stone-700 whitespace-pre-line">${escapeHTML(t.details)}</p>
-
-          <div class="pt-2 space-y-2">
-            <textarea id="reply-input-${t.id}" rows="2" placeholder="اكتب رد الإدارة هنا..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm bg-white">${escapeHTML(t.adminReply || '')}</textarea>
-            <button onclick="adminSaveTicketReply('${t.id}')" class="bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-              حفظ الرد وتحديث الحالة إلى (تمت الإجابة)
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function adminUpdateTicketStatus(ticketId, status) {
-      const idx = state.tickets.findIndex((t) => t.id === ticketId);
-      if (idx === -1) return;
-      state.tickets[idx].status = status;
-      state.tickets[idx].updatedAt = new Date().toISOString().slice(0, 10);
-      saveState();
-      renderAdminTickets();
-      showToast(`تم تغيير حالة الرسالة إلى: ${status}`, 'success');
-    }
-
-    function adminSaveTicketReply(ticketId) {
-      const idx = state.tickets.findIndex((t) => t.id === ticketId);
-      if (idx === -1) return;
-      const replyEl = document.getElementById(`reply-input-${ticketId}`);
-      const replyText = (replyEl ? replyEl.value : '').trim();
-      state.tickets[idx].adminReply = replyText;
-      state.tickets[idx].status = 'تمت الإجابة';
-      state.tickets[idx].updatedAt = new Date().toISOString().slice(0, 10);
-
-      state.notifications.unshift({
-        id: 'n-' + Date.now(),
-        targetUserId: state.tickets[idx].memberId,
-        title: `رد الإدارة على رسالتك (${state.tickets[idx].id})`,
-        body: replyText || 'تم تحديث حالة رسالتك إلى تمت الإجابة.',
-        date: new Date().toISOString().slice(0, 10)
-      });
-
-      saveState();
-      renderAdminTickets();
-      showToast('تم حفظ الرد وإشعار العضو.', 'success');
-    }
-
-    // --- Admin Content (Posts) Management ---
-    function renderAdminPosts() {
-      const list = document.getElementById('admin-posts-list');
-      const catNames = { news: 'خبر', event: 'فعالية', announcement: 'إعلان' };
-
-      if (!state.posts.length) {
-        list.innerHTML = '<p class="text-sm text-stone-500">لا توجد منشورات بعد. استخدم النموذج المجاور لإضافة أول خبر أو فعالية.</p>';
-        return;
-      }
-
-      list.innerHTML = state.posts.map((p) => `
-        <div class="border border-stone-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <span class="text-xs font-bold bg-stone-100 text-stone-700 px-2.5 py-0.5 rounded-full">${catNames[p.category] || 'منشور'} • ${escapeHTML(p.createdAt)}</span>
-            <h4 class="font-extrabold text-sm text-stone-900">${escapeHTML(p.title)}</h4>
-            <p class="text-xs text-stone-600 line-clamp-2">${escapeHTML(p.content)}</p>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button onclick="editPost('${p.id}')" class="bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-lg">تعديل</button>
-            <button onclick="deletePost('${p.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-lg">حذف</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function editPost(postId) {
-      const post = state.posts.find((p) => p.id === postId);
-      if (!post) return;
-      document.getElementById('post-form-title').textContent = 'تعديل المنشور';
-      document.getElementById('post-edit-id').value = post.id;
-      document.getElementById('post-category').value = post.category;
-      document.getElementById('post-title').value = post.title;
-      document.getElementById('post-media').value = post.mediaUrl || '';
-      document.getElementById('post-content').value = post.content;
-    }
-
-    function resetPostForm() {
-      document.getElementById('post-form-title').textContent = 'نشر خبر أو فعالية أو إعلان';
-      document.getElementById('post-edit-id').value = '';
-      document.getElementById('post-category').value = 'news';
-      document.getElementById('post-title').value = '';
-      document.getElementById('post-media').value = '';
-      document.getElementById('post-content').value = '';
-    }
-
-    function handleSavePost(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      const editId = document.getElementById('post-edit-id').value;
-      const category = document.getElementById('post-category').value;
-      const title = document.getElementById('post-title').value.trim();
-      const mediaUrl = document.getElementById('post-media').value.trim();
-      const content = document.getElementById('post-content').value.trim();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
 
-      if (editId) {
-        const idx = state.posts.findIndex((p) => p.id === editId);
-        if (idx !== -1) {
-          state.posts[idx] = { ...state.posts[idx], category, title, mediaUrl, content };
-          showToast('تم تحديث المنشور بنجاح.', 'success');
-        }
-      } else {
-        state.posts.unshift({
-          id: 'p-' + Date.now(),
-          category,
-          title,
-          mediaUrl,
-          content,
-          createdAt: new Date().toISOString().slice(0, 10)
-        });
-        showToast('تم نشر المحتوى في الواجهة العامة.', 'success');
-      }
-
-      saveState();
-      resetPostForm();
-      renderAdminPosts();
-      renderPublicPortal();
-    }
-
-    function deletePost(postId) {
-      state.posts = state.posts.filter((p) => p.id !== postId);
-      saveState();
-      renderAdminPosts();
-      renderPublicPortal();
-      showToast('تم حذف المنشور.', 'info');
-    }
-
-    // --- Admin Settings, Moderator Permissions & Backup ---
-    function renderAdminSettings() {
-      const s = state.settings;
-      document.getElementById('set-assoc-name').value = s.associationName || '';
-      document.getElementById('set-assoc-subtitle').value = s.associationSubtitle || '';
-      document.getElementById('set-logo-url').value = s.logoUrl || DEFAULT_LOGO_PATH;
-      document.getElementById('set-about').value = s.aboutText || '';
-      document.getElementById('set-phone').value = s.phone || '';
-      document.getElementById('set-email').value = s.email || '';
-      document.getElementById('set-address').value = s.address || '';
-
-      document.getElementById('perm-mod-content').checked = !!s.modPermissions.manageContent;
-      document.getElementById('perm-mod-tickets').checked = !!s.modPermissions.manageTickets;
-      document.getElementById('perm-mod-view-members').checked = !!s.modPermissions.viewMembers;
-    }
-
-    function handleLogoUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (file.size > 1200000) {
-        showToast('حجم الشعار كبير. اختر صورة أصغر من 1.2 ميغابايت.', 'error');
+      if (email.toLowerCase() !== ADMIN_AUTH_EMAIL || !password) {
+        showAlert("adminLoginAlert", "err", "بيانات الدخول غير صحيحة.");
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById('set-logo-url').value = reader.result;
-        showToast('تم تحميل الشعار، اضغط حفظ إعدادات المنصة.', 'info');
-      };
-      reader.readAsDataURL(file);
+
+      isAdminLoggedIn = true;
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+      loadMembersCountAndAdmin();
     }
 
-    function handleSaveSettings(e) {
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById("adminPanel").style.display = "none";
+    }
+
+    async function createCloudPost(e) {
       e.preventDefault();
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') {
-        showToast('هذه الصلاحية مخصصة للمدير العام فقط.', 'error');
+      const title = document.getElementById("newPostTitle").value.trim();
+      const category = document.getElementById("newPostCategory").value;
+      const content = document.getElementById("newPostContent").value.trim();
+
+      const { error } = await supabaseClient
+        .from("posts")
+        .insert([{ title, category, content }]);
+
+      if (error) {
+        showAlert("adminPostAlert", "err", "خطأ أثناء النشر: " + error.message);
         return;
       }
 
-      state.settings.associationName = document.getElementById('set-assoc-name').value.trim() || 'جمعية الأمل الثقافية قرقابو تيطاوين لخراص';
-      state.settings.associationSubtitle = document.getElementById('set-assoc-subtitle').value.trim();
-      state.settings.logoUrl = document.getElementById('set-logo-url').value.trim() || DEFAULT_LOGO_PATH;
-      state.settings.aboutText = document.getElementById('set-about').value.trim();
-      state.settings.phone = document.getElementById('set-phone').value.trim();
-      state.settings.email = document.getElementById('set-email').value.trim();
-      state.settings.address = document.getElementById('set-address').value.trim();
-
-      saveState();
-      syncHeaderAndSession();
-      renderPublicPortal();
-      showToast('تم حفظ إعدادات الجمعية وهويتها البصرية.', 'success');
+      e.target.reset();
+      showAlert("adminPostAlert", "ok", "تم نشر المحتوى في قاعدة البيانات بنجاح.");
+      loadPostsFromCloud();
     }
 
-    function updateModPermissions() {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') {
-        showToast('تعديل صلاحيات المشرفين مخصص للمدير العام فقط.', 'error');
-        renderAdminSettings();
+    async function saveCloudSettings(e) {
+      e.preventDefault();
+      const association_name = document.getElementById("setAssocName").value.trim();
+      const logo_url = document.getElementById("setLogoUrl").value.trim() || null;
+      const about_text = document.getElementById("setAboutText").value.trim() || null;
+
+      const { error } = await supabaseClient
+        .from("site_settings")
+        .upsert([{ id: 1, association_name, logo_url, about_text, updated_at: new Date().toISOString() }]);
+
+      if (error) {
+        showAlert("adminSettingsAlert", "err", "خطأ في الحفظ: " + error.message);
         return;
       }
 
-      state.settings.modPermissions = {
-        manageContent: document.getElementById('perm-mod-content').checked,
-        manageTickets: document.getElementById('perm-mod-tickets').checked,
-        viewMembers: document.getElementById('perm-mod-view-members').checked
-      };
-      saveState();
-      showToast('تم تحديث صلاحيات المشرفين.', 'success');
+      showAlert("adminSettingsAlert", "ok", "تم حفظ إعدادات الجمعية في السحابة.");
+      loadSettingsFromCloud();
     }
 
-    function exportBackupJSON() {
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `نسخة-احتياطية-جمعية-الأمل-قرقابو-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير النسخة الاحتياطية بنجاح.', 'success');
-    }
-
-    function importBackupJSON(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          if (!Array.isArray(imported.members) || !imported.settings) {
-            showToast('ملف النسخة الاحتياطية غير صالح.', 'error');
-            return;
-          }
-          state = {
-            ...createCleanDefaultState(),
-            ...imported
-          };
-          saveState();
-          syncHeaderAndSession();
-          renderPublicPortal();
-          renderAdminDashboard();
-          showToast('تمت استعادة البيانات من النسخة الاحتياطية بنجاح!', 'success');
-        } catch (err) {
-          console.error(err);
-          showToast('تعذر قراءة ملف JSON.', 'error');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================================
-    // 9. INITIALIZATION
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      syncHeaderAndSession();
-      renderPublicPortal();
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('verify')) {
-        navigateTo('verify');
-      } else {
-        navigateTo('public');
+    (function init() {
+      const savedTheme = localStorage.getItem("amal_theme");
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-    });
+      applyTranslations();
+      loadSettingsFromCloud();
+      loadPostsFromCloud();
+      loadMembersCountAndAdmin();
+    })();
   </script>
 </body>
 </html>
